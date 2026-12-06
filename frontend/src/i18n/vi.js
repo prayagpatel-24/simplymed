@@ -18,7 +18,6 @@ export default {
   'ok': 'Đồng ý',
   'lang.label': 'Ngôn ngữ',
   'lang.testNote': 'Các ngôn ngữ khác tiếng Anh là bản thử nghiệm. Luôn so sánh với hướng dẫn gốc của bạn.',
-  'header.overview': 'Trên trang này bạn có thể:',
 
   'title./': 'Hiểu hướng dẫn chăm sóc của bạn',
   'title./medicines': 'Thuốc của tôi',

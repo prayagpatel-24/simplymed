@@ -18,7 +18,6 @@ export default {
   'ok': 'Entendido',
   'lang.label': 'Idioma',
   'lang.testNote': 'Los idiomas que no son inglés son versiones de prueba. Compare siempre con sus instrucciones originales.',
-  'header.overview': 'En esta página puede:',
 
   'title./': 'Entienda sus instrucciones médicas',
   'title./medicines': 'Mis medicinas',

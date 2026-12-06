@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import Checklist from './Checklist.jsx'
+import Icon from './Icon.jsx'
 import EmailPlan from './EmailPlan.jsx'
 import MedicationCard from './MedicationCard.jsx'
 import Original from './Original.jsx'
@@ -26,9 +27,39 @@ export default function CarePlan({ result, justFinished, onDismissFinished, onSt
 
   return (
     <article className="care-plan" lang={result.language}>
+      <header className="page-header plan-header tint-mint">
+        <div className="page-header-title">
+          <span className="page-icon">
+            <Icon name="simplify" size={26} />
+          </span>
+          <div>
+            <h1>{t('plan.title')}</h1>
+            {result.age && <p className="plan-for">{t('plan.writtenFor', { age: result.age })}</p>}
+          </div>
+        </div>
+        <div className="plan-actions no-print">
+          <button type="button" className="btn btn-ghost btn-small" onClick={() => window.print()}>
+            {t('plan.print')}
+          </button>
+          {/* Pages use the URL hash, so this scrolls instead of linking to #h-email. */}
+          <button
+            type="button"
+            className="btn btn-ghost btn-small"
+            onClick={() => document.getElementById('h-email')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            {t('email.title')}
+          </button>
+          <button type="button" className="link-button" onClick={onStartOver}>
+            {t('plan.startOver')}
+          </button>
+        </div>
+      </header>
+
       {justFinished && (
         <div className="ready-banner no-print" role="status" tabIndex={-1} ref={ready}>
-          <span className="ready-icon" aria-hidden="true">🎉</span>
+          <span className="ready-icon">
+            <Icon name="check" size={20} />
+          </span>
           <div>
             <p className="ready-title">{t('plan.readyTitle')}</p>
             <p>{t('plan.readyBody')}</p>
@@ -39,31 +70,6 @@ export default function CarePlan({ result, justFinished, onDismissFinished, onSt
         </div>
       )}
 
-      <div className="plan-actions no-print">
-        <button type="button" className="btn btn-ghost" onClick={onStartOver}>
-          {t('plan.startOver')}
-        </button>
-        <div className="button-row">
-          {/* Pages use the URL hash, so this scrolls instead of linking to #h-email. */}
-          <button
-            type="button"
-            className="btn btn-ghost"
-            onClick={() => document.getElementById('h-email')?.scrollIntoView({ behavior: 'smooth' })}
-          >
-            {t('email.title')}
-          </button>
-          <button type="button" className="btn btn-primary" onClick={() => window.print()}>
-            {t('plan.print')}
-          </button>
-        </div>
-      </div>
-
-      <header className="plan-header">
-        <p className="eyebrow">SimplyMed</p>
-        <h1>{t('plan.title')}</h1>
-        {result.age && <p className="plan-for">{t('plan.writtenFor', { age: result.age })}</p>}
-      </header>
-
       <SafetyBanner safety={safety} />
 
       {removed?.length > 0 && <p className="note">{t('plan.removed', { items: removed.join(', ') })}</p>}
@@ -71,7 +77,7 @@ export default function CarePlan({ result, justFinished, onDismissFinished, onSt
       {emergency.length > 0 && (
         <section className="card urgent" aria-labelledby="h-emergency">
           <h2 id="h-emergency">
-            <span aria-hidden="true">⚠ </span>
+            <Icon name="alert" size={26} />
             {t('plan.emergency')}
           </h2>
           <WarningList items={emergency} />
@@ -99,9 +105,11 @@ export default function CarePlan({ result, justFinished, onDismissFinished, onSt
           <h2 id="h-meds" className="section-title">
             {t('plan.meds')}
           </h2>
-          {plan.medications.map((m, i) => (
-            <MedicationCard key={i} med={m} />
-          ))}
+          <div className="med-grid">
+            {plan.medications.map((m, i) => (
+              <MedicationCard key={i} med={m} />
+            ))}
+          </div>
         </section>
       )}
 

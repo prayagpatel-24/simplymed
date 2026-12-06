@@ -18,7 +18,6 @@ export default {
   'ok': 'Dakò',
   'lang.label': 'Lang',
   'lang.testNote': 'Lang ki pa angle yo se vèsyon tès. Toujou konpare ak enstriksyon orijinal ou yo.',
-  'header.overview': 'Sou paj sa a ou kapab:',
 
   'title./': 'Konprann enstriksyon swen ou yo',
   'title./medicines': 'Medikaman m yo',

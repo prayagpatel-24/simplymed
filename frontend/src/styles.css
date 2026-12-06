@@ -1,4 +1,6 @@
-/* SimplyMed - brighter sage and antique gold, matched to the logo, with a soft color per tab.
+/* SimplyMed - sage and antique gold from the logo, with a soft color per tab.
+   Look: "clean white". Cream page, white cards lifted by a soft shadow instead of borders,
+   and each page's color only on its icon, the selected tab and small accents.
    Contrast: all readable text is near-black or dark green on light backgrounds (4.5:1 or more).
    Gold and the tab accent colors are for borders, icons and decoration only, never body text.
 
@@ -39,8 +41,12 @@
   --ok: #2f5a3a;
   --ok-bg: #e6efe6;
 
-  --radius: 16px;
-  --shadow: 0 1px 2px rgb(30 50 35 / 0.06), 0 6px 18px rgb(30 50 35 / 0.07);
+  --hairline: #e7e0d3; /* dividers between rows and sections */
+  --field-border: #8c948d; /* input borders: 3:1 on white */
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgb(30 50 35 / 0.05), 0 10px 28px rgb(30 50 35 / 0.07);
+  --shadow-sm: 0 1px 2px rgb(30 50 35 / 0.06), 0 3px 8px rgb(30 50 35 / 0.05);
   --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --text-scale: 1;
@@ -118,10 +124,12 @@ a {
   outline: none;
 }
 
+/* Hidden above the page until it gets keyboard focus (works left-to-right and right-to-left). */
 .skip-link {
   position: absolute;
-  left: -999px;
+  inset-inline-start: 0.5rem;
   top: 0.5rem;
+  transform: translateY(-200%);
   background: var(--green-700);
   color: var(--white);
   padding: 0.6rem 1rem;
@@ -130,7 +138,7 @@ a {
 }
 
 .skip-link:focus {
-  left: 0.5rem;
+  transform: none;
 }
 
 .visually-hidden {
@@ -152,12 +160,12 @@ a {
   display: grid;
   grid-template-columns: var(--sidebar) minmax(0, 1fr);
   min-height: 100vh;
-  /* Paints the sidebar column (white + gold edge) down the full page height. */
+  /* Paints the sidebar column (white + a hairline edge) down the full page height. */
   background: linear-gradient(
-    to right,
-    var(--white) calc(var(--sidebar) - 3px),
-    var(--gold-300) calc(var(--sidebar) - 3px),
-    var(--gold-300) var(--sidebar),
+    var(--sidebar-side, to right),
+    var(--white) calc(var(--sidebar) - 1px),
+    var(--hairline) calc(var(--sidebar) - 1px),
+    var(--hairline) var(--sidebar),
     transparent var(--sidebar)
   );
 }
@@ -168,22 +176,23 @@ a {
   align-self: start;
   height: 100vh;
   overflow-y: auto;
-  padding: 0.75rem 0.75rem 1.25rem;
+  padding: 1.25rem 0.9rem 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1.25rem;
 }
 
 .brand {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
+  padding: 0 0.5rem;
   color: var(--green-600);
   text-decoration: none;
 }
 
 .brand-logo {
   display: block;
-  width: 11rem;
+  width: 8.5rem;
   height: auto;
 }
 
@@ -201,7 +210,7 @@ a {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.4rem;
+  gap: 0.2rem;
 }
 
 .tab {
@@ -209,42 +218,39 @@ a {
   --tab-accent: var(--sage-accent);
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  min-height: 3.1rem;
-  padding: 0.45rem 0.7rem;
-  border-radius: 12px;
-  border-left: 6px solid transparent;
+  gap: 0.85rem;
+  min-height: 3rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-sm);
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 400;
   text-decoration: none;
-  transition: background 0.15s ease, transform 0.15s ease;
+  transition: background 0.15s ease;
 }
 
 .tab-icon {
   display: grid;
   place-items: center;
-  width: 2.3rem;
-  height: 2.3rem;
   flex-shrink: 0;
-  border-radius: 999px;
-  background: var(--tab-bg);
   color: var(--tab-accent);
 }
 
 .tab:hover {
-  background: var(--tab-bg);
-  transform: translateX(2px);
+  background: var(--cream);
 }
 
 .tab[aria-current='page'] {
   background: var(--tab-bg);
-  border-left-color: var(--tab-accent);
-  box-shadow: var(--shadow);
+  box-shadow: inset 3px 0 0 var(--tab-accent);
+  font-weight: 700;
 }
 
-.tab[aria-current='page'] .tab-icon {
-  background: var(--tab-accent);
-  color: var(--white);
+[dir='rtl'] .app-shell {
+  --sidebar-side: to left;
+}
+
+[dir='rtl'] .tab[aria-current='page'] {
+  box-shadow: inset -3px 0 0 var(--tab-accent);
 }
 
 .tint-mint { --tab-bg: var(--mint); --tab-accent: var(--mint-accent); }
@@ -258,10 +264,9 @@ a {
 
 .account-status {
   margin: auto 0 0;
-  padding: 0.7rem 0.8rem;
-  background: var(--cream);
-  border-radius: 10px;
-  font-size: 0.85em;
+  padding: 0 0.5rem;
+  font-size: 0.8em;
+  line-height: 1.45;
   color: var(--muted);
   overflow-wrap: anywhere;
 }
@@ -284,9 +289,13 @@ a {
 .site-footer {
   margin-top: 3rem;
   padding: 1.5rem 0 2.5rem;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--hairline);
   color: var(--muted);
-  font-size: 0.9em;
+  font-size: 0.85em;
+}
+
+.site-footer a {
+  color: var(--muted);
 }
 
 .footer-links {
@@ -311,21 +320,23 @@ a {
   margin-top: 0.4rem;
 }
 
-/* ---------- Page header: colored banner + overview ---------- */
+/* ---------- Page header: icon, title and one line about the page ---------- */
 
 .page-header {
-  margin: 1.5rem 0 1.5rem;
-  padding: 1.3rem 1.4rem 1.1rem;
-  background: var(--tab-bg);
-  border-radius: var(--radius);
-  border-top: 6px solid var(--tab-accent);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin: 2rem 0 1.75rem;
+  padding: 0 0 1.5rem;
+  border-bottom: 1px solid var(--hairline);
 }
 
 .page-header-title {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  margin-bottom: 0.6rem;
+  gap: 1.1rem;
 }
 
 .page-header h1 {
@@ -335,43 +346,28 @@ a {
 .page-icon {
   display: grid;
   place-items: center;
-  width: 3.3rem;
-  height: 3.3rem;
+  width: 2.7rem;
+  height: 2.7rem;
   flex-shrink: 0;
-  border-radius: 999px;
-  background: var(--tab-accent);
-  color: var(--white);
-}
-
-.overview {
-  background: rgb(255 253 249 / 0.75);
   border-radius: 12px;
-  padding: 0.7rem 1rem 0.5rem;
+  background: var(--tab-bg);
+  color: var(--tab-accent);
 }
 
-.overview-label {
-  font-weight: 700;
-  color: var(--green-800);
-  margin: 0 0 0.3rem;
-}
-
-.overview ul {
-  margin: 0;
-  padding-left: 1.3rem;
-}
-
-.overview li {
-  margin-bottom: 0.3rem;
+.page-subtitle {
+  margin: 0.35rem 0 0;
+  max-width: 42em;
+  color: var(--muted);
 }
 
 /* ---------- Shared pieces ---------- */
 
 .card {
   background: var(--white);
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 1.4rem;
+  padding: 1.6rem 1.75rem;
   margin: 0 0 1.25rem;
 }
 
@@ -391,16 +387,15 @@ a {
 
 .note {
   background: var(--green-100);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   padding: 0.7rem 1rem;
   font-size: 0.95em;
 }
 
 .notice {
   background: var(--gold-100);
-  border-left: 6px solid var(--gold-500);
-  border-radius: 10px;
-  padding: 0.9rem 1.1rem;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
   margin-bottom: 1.25rem;
 }
 
@@ -409,24 +404,24 @@ a {
 }
 
 .empty {
-  border-style: dashed;
-  border-width: 2px;
+  border: 1.5px dashed #c9bfac;
+  box-shadow: none;
 }
 
 .success {
-  border-left: 8px solid var(--ok);
   background: var(--ok-bg);
+  box-shadow: none;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
   min-height: 3rem;
-  padding: 0.6rem 1.2rem;
-  border-radius: 999px;
-  border: 2px solid var(--green-700);
+  padding: 0.6rem 1.3rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -441,20 +436,21 @@ a {
 .btn-primary {
   background: var(--green-700);
   color: var(--white);
-  box-shadow: inset 0 -3px 0 var(--gold-500);
+  box-shadow: 0 1px 2px rgb(30 50 35 / 0.2);
 }
 
 .btn-primary:hover:not(:disabled) {
   background: var(--green-800);
 }
 
+/* Secondary buttons: a soft sage fill instead of an outline. */
 .btn-ghost {
-  background: var(--white);
-  color: var(--green-700);
+  background: var(--green-100);
+  color: var(--green-800);
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background: var(--green-100);
+  background: #d3e5d6;
 }
 
 .btn-danger {
@@ -464,6 +460,7 @@ a {
 }
 
 .btn-danger-outline {
+  background: var(--white);
   border-color: var(--danger);
   color: var(--danger);
 }
@@ -520,10 +517,10 @@ a {
 .badge {
   display: inline-block;
   background: var(--gold-100);
-  border: 2px solid var(--gold-500);
+  border: 1px solid var(--gold-300);
   color: var(--green-900);
   border-radius: 999px;
-  padding: 0.05rem 0.6rem;
+  padding: 0.1rem 0.65rem;
   font-size: 0.8em;
   font-weight: 700;
   white-space: nowrap;
@@ -531,30 +528,29 @@ a {
 
 .badge-plain {
   background: var(--green-100);
-  border-color: var(--green-600);
+  border-color: #c5d9c8;
 }
 
+/* Month / Week switch: one soft track, the chosen side filled. */
 .segmented {
   display: inline-flex;
-  border: 2px solid var(--green-700);
-  border-radius: 999px;
-  overflow: hidden;
+  gap: 4px;
+  padding: 4px;
+  background: var(--green-100);
+  border-radius: 12px;
   margin-bottom: 1rem;
 }
 
 .segmented button {
-  min-height: 3rem;
-  padding: 0.4rem 1.3rem;
+  min-height: 2.6rem;
+  padding: 0.3rem 1.2rem;
   border: 0;
-  background: var(--white);
-  color: var(--green-700);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--green-800);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
-}
-
-.segmented button + button {
-  border-left: 2px solid var(--green-700);
 }
 
 .segmented button[aria-pressed='true'] {
@@ -587,9 +583,9 @@ input[type='number'] {
   font: inherit;
   color: var(--ink);
   background: var(--white);
-  border: 2px solid #9aa39e;
-  border-radius: 10px;
-  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
   min-height: 3rem;
 }
 
@@ -602,6 +598,7 @@ textarea:focus,
 select:focus,
 input:focus {
   border-color: var(--green-700);
+  box-shadow: 0 0 0 3px rgb(58 90 68 / 0.15);
 }
 
 input[aria-invalid='true'] {
@@ -668,8 +665,8 @@ fieldset {
   gap: 0.5rem;
   min-height: 3rem;
   padding: 0.4rem 0.9rem;
-  border: 2px solid var(--line);
-  border-radius: 12px;
+  border: 1px solid #cfc6b4;
+  border-radius: var(--radius-sm);
   background: var(--white);
   cursor: pointer;
 }
@@ -685,8 +682,7 @@ fieldset {
 
 .confirm {
   background: var(--cream);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   padding: 0.8rem 1rem;
   margin-bottom: 1rem;
 }
@@ -694,8 +690,8 @@ fieldset {
 .error {
   background: var(--danger-bg);
   color: var(--danger);
-  border-left: 6px solid var(--danger);
-  border-radius: 10px;
+  border: 1px solid #ebb9b5;
+  border-radius: var(--radius-sm);
   padding: 0.8rem 1rem;
   font-weight: 700;
 }
@@ -738,24 +734,29 @@ fieldset {
 
 .plan-actions {
   display: flex;
-  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  padding: 1.5rem 0 0.5rem;
-}
-
-.plan-header {
-  margin: 1rem 0 1.25rem;
-  padding-bottom: 0.6rem;
-  border-bottom: 3px solid var(--gold-500);
+  align-items: center;
+  gap: 0.5rem 0.75rem;
 }
 
 .plan-for {
   display: inline-block;
   background: var(--sky);
   border-radius: 999px;
-  padding: 0.15rem 0.9rem;
+  padding: 0.1rem 0.8rem;
   font-weight: 700;
+  font-size: 0.9em;
+  margin: 0.45rem 0 0;
+}
+
+.med-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22em), 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.med-grid .card {
   margin: 0;
 }
 
@@ -770,10 +771,10 @@ fieldset {
 }
 
 .banner {
-  border-radius: var(--radius);
+  border-radius: 12px;
   padding: 1rem 1.25rem;
   margin-bottom: 1.25rem;
-  border-left: 8px solid;
+  border: 1px solid transparent;
 }
 
 .banner p:last-child,
@@ -783,13 +784,12 @@ fieldset {
 
 .banner-ok {
   background: var(--ok-bg);
-  border-color: var(--ok);
   color: var(--ok);
 }
 
 .banner-danger {
   background: var(--danger-bg);
-  border-color: var(--danger);
+  border: 2px solid var(--danger);
 }
 
 .banner-danger h2 {
@@ -798,24 +798,35 @@ fieldset {
 
 .banner-caution {
   background: var(--caution-bg);
-  border-color: var(--gold-500);
+  border-color: var(--gold-300);
 }
 
 .banner-caution h2 {
   color: var(--caution);
 }
 
+/* Emergency signs stay loud: red border, red heading, always first. */
 .urgent {
-  border: 3px solid var(--danger);
+  border: 2px solid var(--danger);
   background: var(--danger-bg);
+  box-shadow: none;
 }
 
 .urgent h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   color: var(--danger);
 }
 
 .caution {
-  border-left: 8px solid var(--gold-500);
+  background: var(--caution-bg);
+  border: 1px solid var(--gold-300);
+  box-shadow: none;
+}
+
+.caution h2 {
+  color: var(--caution);
 }
 
 .warning-list,
@@ -850,10 +861,6 @@ fieldset {
 .steps li {
   margin-bottom: 0.8rem;
   padding-left: 0.3rem;
-}
-
-.med-card {
-  border-top: 6px solid var(--peach-accent);
 }
 
 .med-title {
@@ -923,7 +930,8 @@ fieldset {
   margin: 0.3rem 0 0;
   padding: 0.6rem 0.9rem;
   background: var(--cream);
-  border-left: 4px solid var(--gold-500);
+  border-left: 3px solid var(--gold-500);
+  border-radius: 0 8px 8px 0;
   font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
   font-size: 0.95em;
   white-space: pre-wrap;
@@ -933,9 +941,9 @@ fieldset {
   white-space: pre-wrap;
   word-break: break-word;
   background: var(--cream);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 1rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem;
   font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
   font-size: 0.85em;
   margin: 0;
@@ -947,7 +955,7 @@ fieldset {
 }
 
 .checklist li {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .checklist li:last-child {
@@ -972,13 +980,13 @@ fieldset {
 
 .progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, var(--green-700), var(--gold-500));
+  background: var(--green-700);
   transition: width 0.3s ease;
 }
 
 .reminder {
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
   padding: 0.8rem 1rem 1rem;
   margin: 1rem 0;
 }
@@ -1032,7 +1040,7 @@ fieldset {
 /* ---------- My Medicines table ---------- */
 
 .table-card {
-  padding: 0.5rem;
+  padding: 0;
   overflow-x: auto;
 }
 
@@ -1045,36 +1053,36 @@ fieldset {
   text-align: left;
   font-weight: 700;
   color: var(--green-800);
-  padding: 0.6rem 0.8rem;
+  padding: 1.1rem 1.4rem 0.4rem;
 }
 
 .med-table thead th {
-  background: var(--peach);
   text-align: left;
-  font-size: 0.9em;
-  padding: 0.7rem 0.8rem;
-  color: var(--green-900);
-  border-bottom: 3px solid var(--peach-accent);
-}
-
-.med-table thead th:first-child {
-  border-top-left-radius: 10px;
-}
-
-.med-table thead th:last-child {
-  border-top-right-radius: 10px;
+  font-size: 0.85em;
+  padding: 0.9rem 1rem;
+  color: var(--muted);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .med-table th[scope='row'],
 .med-table td {
   text-align: left;
   vertical-align: top;
-  padding: 0.85rem 0.8rem;
-  border-bottom: 1px solid var(--line);
+  padding: 1.1rem 1rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.med-table th:first-child,
+.med-table td:first-child {
+  padding-left: 1.4rem;
+}
+
+.med-table tbody tr:last-child > * {
+  border-bottom: 0;
 }
 
 .med-table tbody tr:not(.original-row):hover {
-  background: var(--cream);
+  background: #fbf8f2;
 }
 
 .med-name {
@@ -1174,8 +1182,8 @@ fieldset {
   width: 100%;
   min-height: 6.2rem;
   padding: 0.35rem;
-  border: 2px solid var(--line);
-  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
   background: var(--white);
   font: inherit;
   text-align: left;
@@ -1194,11 +1202,11 @@ fieldset {
 }
 
 .day-cell.is-today {
-  border-color: var(--sky-accent);
+  border-color: var(--green-600);
 }
 
 .day-cell.is-today .day-number {
-  background: var(--sky-accent);
+  background: var(--green-700);
   color: var(--white);
 }
 
@@ -1210,7 +1218,9 @@ fieldset {
 
 .day-number {
   align-self: flex-start;
-  min-width: 1.8em;
+  min-width: 1.9em;
+  height: 1.9em;
+  line-height: 1.9em;
   padding: 0 0.3em;
   border-radius: 999px;
   font-weight: 700;
@@ -1221,10 +1231,9 @@ fieldset {
   display: block;
   font-size: 0.72em;
   line-height: 1.3;
-  padding: 0.1rem 0.35rem;
+  padding: 0.15rem 0.4rem;
   border-radius: 6px;
   background: var(--mint);
-  border-left: 3px solid var(--mint-accent);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1233,7 +1242,6 @@ fieldset {
 .chip-appointment,
 .chip-other {
   background: var(--lavender);
-  border-left-color: var(--lavender-accent);
 }
 
 .chip-more {
@@ -1253,7 +1261,7 @@ fieldset {
 
 .day-today,
 .day-selected {
-  border: 3px solid var(--sky-accent);
+  box-shadow: inset 0 0 0 2px var(--green-600), var(--shadow);
 }
 
 .day .hint {
@@ -1271,7 +1279,7 @@ fieldset {
   grid-template-columns: 7rem 1fr;
   gap: 0.75rem;
   padding: 0.75rem 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--hairline);
 }
 
 .agenda li:first-child {
@@ -1288,11 +1296,6 @@ fieldset {
   font-weight: 700;
   font-size: 1.1em;
   margin: 0 0 0.2rem;
-}
-
-.med-form,
-.event-form {
-  border-top: 6px solid var(--gold-500);
 }
 
 /* ---------- Help and chat ---------- */
@@ -1316,7 +1319,7 @@ fieldset {
 }
 
 .accordion[open] summary {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--hairline);
   border-radius: var(--radius) var(--radius) 0 0;
 }
 
@@ -1330,7 +1333,7 @@ fieldset {
 
 .problems div {
   padding: 0.6rem 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .problems dt {
@@ -1339,10 +1342,6 @@ fieldset {
 
 .problems dd {
   margin: 0.2rem 0 0;
-}
-
-.chat {
-  border-top: 6px solid var(--lavender-accent);
 }
 
 .chat h2 {
@@ -1398,7 +1397,7 @@ fieldset {
 .bubble-user {
   align-self: flex-end;
   background: var(--white);
-  border: 2px solid var(--line);
+  box-shadow: var(--shadow-sm);
 }
 
 .chat-form .btn {
@@ -1417,8 +1416,8 @@ fieldset {
 .text-size-btn {
   min-height: 3rem;
   padding: 0.4rem 1rem;
-  border-radius: 10px;
-  border: 2px solid var(--green-600);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--field-border);
   background: var(--white);
   color: var(--green-800);
   font-family: var(--font-body);
@@ -1428,7 +1427,7 @@ fieldset {
 }
 
 .text-size-btn:hover {
-  background: var(--rose);
+  background: var(--green-100);
 }
 
 .text-size-btn[aria-pressed='true'] {
@@ -1439,7 +1438,7 @@ fieldset {
 
 .sample-text {
   background: var(--cream);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   padding: 0.7rem 1rem;
   font-size: 1.1em;
   margin: 0;
@@ -1481,12 +1480,15 @@ fieldset {
 }
 
 .table-card > h2 {
-  margin-top: 0.9rem;
+  margin-top: 1.2rem;
 }
 
-.admin-table thead th {
-  background: var(--teal);
-  border-bottom-color: var(--teal-accent);
+.table-card > h2,
+.table-card > p,
+.table-card > .stats,
+.table-card > .button-row {
+  margin-left: 1.4rem;
+  margin-right: 1.4rem;
 }
 
 .comment-cell {
@@ -1508,7 +1510,7 @@ fieldset {
   justify-content: space-between;
   gap: 0.5rem 1rem;
   padding: 0.7rem 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .admin-list .badge {
@@ -1582,11 +1584,10 @@ fieldset {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
-  margin-top: 1.25rem;
-  padding: 1rem 1.2rem;
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1.2rem;
   background: var(--ok-bg);
-  border: 2px solid var(--green-600);
-  border-radius: var(--radius);
+  border-radius: 12px;
   color: var(--ink);
 }
 
@@ -1604,23 +1605,33 @@ fieldset {
   color: var(--ok);
 }
 
+/* A calm check mark that fades in (no motion if the device asks for less). */
 .ready-icon {
-  font-size: 2em;
-  line-height: 1;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--green-700);
+  color: var(--white);
+  animation: ready-in 0.45s ease-out both;
+}
+
+.ready-icon .icon {
+  stroke-width: 2.6;
+}
+
+@keyframes ready-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
 }
 
 .ready-banner:focus {
   outline: 3px solid var(--gold-500);
   outline-offset: 3px;
-}
-
-.confetti {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 1000;
 }
 
 .schedule-fields {
@@ -1635,8 +1646,8 @@ fieldset {
 }
 
 .weekday-picker {
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
   padding: 0.6rem 0.9rem 0.8rem;
   margin: 0;
 }
@@ -1671,20 +1682,15 @@ fieldset {
     position: static;
     height: auto;
     background: var(--white);
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 2px 0 var(--gold-300);
+    border-bottom: 1px solid var(--hairline);
   }
 
   .brand-logo {
-    width: 8rem;
+    width: 7rem;
   }
 
   .tabs {
     grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
-  }
-
-  .tab:hover {
-    transform: none;
   }
 
   .account-status {
@@ -1712,17 +1718,27 @@ fieldset {
     width: 100%;
   }
 
+  /* The rows become the cards, so the box around the table goes away. */
+  .table-card:has(.med-table) {
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+
   .med-table tr {
-    border: 1px solid var(--line);
-    border-top: 6px solid var(--peach-accent);
-    border-radius: 12px;
-    margin-bottom: 0.9rem;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
     background: var(--white);
+    box-shadow: var(--shadow);
+    overflow: hidden;
   }
 
   .med-table th[scope='row'],
-  .med-table td {
-    border-bottom: 1px solid var(--line);
+  .med-table td,
+  .med-table th:first-child,
+  .med-table td:first-child {
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid var(--hairline);
   }
 
   .med-table td[data-label]::before {
@@ -1764,16 +1780,16 @@ fieldset {
   }
 
   .card {
-    padding: 1.1rem;
+    padding: 1.2rem;
   }
 
   .page-header {
-    padding: 1rem;
+    margin-top: 1.5rem;
   }
 
   .page-icon {
-    width: 2.6rem;
-    height: 2.6rem;
+    width: 2.4rem;
+    height: 2.4rem;
   }
 
   .agenda li {
@@ -1817,6 +1833,7 @@ fieldset {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -1839,7 +1856,6 @@ fieldset {
   .original,
   .skip-link,
   .site-footer,
-  .page-header .overview,
   .row-actions,
   .button-row {
     display: none !important;
@@ -1847,6 +1863,15 @@ fieldset {
 
   .card {
     box-shadow: none;
+    border: 1px solid var(--line);
     break-inside: avoid;
+  }
+
+  .med-grid {
+    display: block;
+  }
+
+  .med-grid .card {
+    margin-bottom: 1rem;
   }
 }

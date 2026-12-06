@@ -12,7 +12,6 @@ import { PrivacyPage, TermsPage } from './components/PolicyPages.jsx'
 import Icon from './components/Icon.jsx'
 import { simplify } from './api.js'
 import { AuthProvider, useAuth } from './auth.jsx'
-import { celebrate } from './confetti.js'
 import { LanguageProvider, LanguageSelect, languageLabel, useI18n } from './i18n/index.jsx'
 import { CareStoreProvider, useCareStore } from './store.jsx'
 import { ROUTES, href, useRoute } from './useRoute.js'
@@ -59,7 +58,6 @@ function Shell() {
     setResult(data)
     setJustFinished(true)
     window.scrollTo({ top: 0 })
-    celebrate()
   }
 
   // Changing the language also rewrites the care plan on screen, from the same original

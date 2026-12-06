@@ -18,7 +18,6 @@ export default {
   'ok': 'OK',
   'lang.label': 'Idioma',
   'lang.testNote': 'Idiomas além do inglês são versões de teste. Sempre compare com suas instruções originais.',
-  'header.overview': 'Nesta página você pode:',
 
   'title./': 'Entenda suas instruções de cuidado',
   'title./medicines': 'Meus remédios',

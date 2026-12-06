@@ -18,7 +18,6 @@ export default {
   'ok': '확인',
   'lang.label': '언어',
   'lang.testNote': '영어가 아닌 언어는 시험 버전입니다. 항상 원래 안내문과 비교하세요.',
-  'header.overview': '이 페이지에서 할 수 있는 일:',
 
   'title./': '진료 안내를 이해하세요',
   'title./medicines': '내 약',

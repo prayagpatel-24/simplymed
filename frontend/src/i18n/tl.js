@@ -18,7 +18,6 @@ export default {
   'ok': 'Sige',
   'lang.label': 'Wika',
   'lang.testNote': 'Ang mga wikang hindi Ingles ay test version. Laging ikumpara sa orihinal mong tagubilin.',
-  'header.overview': 'Sa pahinang ito, puwede mong:',
 
   'title./': 'Unawain ang mga tagubilin sa pangangalaga mo',
   'title./medicines': 'Mga Gamot Ko',

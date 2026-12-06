@@ -18,7 +18,6 @@ export default {
   'ok': '知道了',
   'lang.label': '语言',
   'lang.testNote': '英语以外的语言是测试版本。请始终和您的原始说明对照。',
-  'header.overview': '在这个页面您可以：',
 
   'title./': '看懂您的护理说明',
   'title./medicines': '我的药物',

@@ -26,7 +26,6 @@ export default {
   'footer.version': 'SimplyMed version 1.0',
   'lang.label': 'Language',
   'lang.testNote': 'Languages other than English are test versions. Always compare with your original instructions.',
-  'header.overview': 'On this page you can:',
 
   // Page titles and overviews
   'title./': 'Understand your care instructions',
