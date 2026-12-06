@@ -1,0 +1,355 @@
+﻿case,run,condition,medicine,type,detail
+metformin-label,1,A,,instruction,3 refills
+metformin-label,1,B,,instruction,3 refills
+lisinopril-label,1,A,,instruction,2 refills
+lisinopril-label,1,B,,instruction,2 refills
+cephalexin-liquid,1,A,,instruction,no refills
+post-heart-attack,1,A,Atorvastatin,frequency,at bedtime
+post-heart-attack,1,A,Metoprolol,frequency,in the morning
+liver-transplant-full,1,A,Tacrolimus,frequency,8 AM and 8 PM
+liver-transplant-full,1,A,Prednisone,medicine,Prednisone is listed
+liver-transplant-full,1,A,Prednisone,dose,dose 2 tab
+liver-transplant-full,1,A,Prednisone,frequency,in the morning
+liver-transplant-full,1,A,Prednisone,food,take with food
+liver-transplant-full,1,A,Valganciclovir,medicine,Valganciclovir is listed
+liver-transplant-full,1,A,Valganciclovir,strength,strength 450 mg
+liver-transplant-full,1,A,Valganciclovir,dose,dose 1 tab
+liver-transplant-full,1,A,Valganciclovir,frequency,1 time(s) a day
+liver-transplant-full,1,A,Valganciclovir,food,take with food
+liver-transplant-full,1,A,Sulfamethoxazole-Trimethoprim,medicine,Sulfamethoxazole-Trimethoprim is listed
+liver-transplant-full,1,A,Sulfamethoxazole-Trimethoprim,dose,dose 1 tab
+liver-transplant-full,1,A,Sulfamethoxazole-Trimethoprim,schedule,not taken every day
+liver-transplant-full,1,A,Sulfamethoxazole-Trimethoprim,schedule,"Monday, Wednesday, Friday"
+liver-transplant-full,1,A,Sulfamethoxazole-Trimethoprim,instruction,full glass of water
+liver-transplant-full,1,A,,instruction,taper comes at next visit
+liver-transplant-full,1,B,Sulfamethoxazole-Trimethoprim,medicine,Sulfamethoxazole-Trimethoprim is listed
+liver-transplant-full,1,B,Sulfamethoxazole-Trimethoprim,dose,dose 1 tab
+liver-transplant-full,1,B,Sulfamethoxazole-Trimethoprim,schedule,not taken every day
+liver-transplant-full,1,B,Sulfamethoxazole-Trimethoprim,schedule,"Monday, Wednesday, Friday"
+liver-transplant-full,1,B,Sulfamethoxazole-Trimethoprim,instruction,full glass of water
+liver-transplant-full,1,B,,instruction,weekly blood levels
+liver-transplant-full,1,B,,instruction,taper comes at next visit
+stroke-full,1,A,Carvedilol,warning,hold if heart rate under 50
+stroke-full,1,A,Empagliflozin,medicine,Empagliflozin is listed
+stroke-full,1,A,Empagliflozin,strength,strength 10 mg
+stroke-full,1,A,Empagliflozin,dose,dose 1 tab
+stroke-full,1,A,Empagliflozin,frequency,in the morning
+stroke-full,1,A,Furosemide,medicine,Furosemide is listed
+stroke-full,1,A,Furosemide,strength,strength 40 mg
+stroke-full,1,A,Furosemide,dose,dose 1 tab
+stroke-full,1,A,Furosemide,frequency,in the morning
+stroke-full,1,A,Insulin glargine,medicine,Insulin glargine is listed
+stroke-full,1,A,Insulin glargine,dose,dose 18 unit
+stroke-full,1,A,Insulin glargine,frequency,at bedtime
+stroke-full,1,A,Insulin glargine,instruction,rotate sites
+stroke-full,1,A,,instruction,stay hydrated
+stroke-full,1,A,,warning,urinary infection signs
+stroke-full,1,A,,instruction,weigh daily
+stroke-full,1,A,,warning,gain over 3 lb in 2 days
+stroke-full,1,A,,instruction,check fasting blood sugar
+stroke-full,1,B,Insulin glargine,medicine,Insulin glargine is listed
+stroke-full,1,B,Insulin glargine,dose,dose 18 unit
+stroke-full,1,B,Insulin glargine,frequency,at bedtime
+stroke-full,1,B,Insulin glargine,instruction,rotate sites
+stroke-full,1,B,,instruction,check fasting blood sugar
+prednisone-burst-inhaler,1,A,Prednisone,frequency,in the morning
+prednisone-burst-inhaler,1,B,Prednisone,frequency,in the morning
+many-meds-8-copd,1,A,Albuterol,medicine,Albuterol is listed
+many-meds-8-copd,1,A,Albuterol,strength,strength 90 mcg
+many-meds-8-copd,1,A,Albuterol,dose,dose 2 puff
+many-meds-8-copd,1,A,Albuterol,frequency,every 4 hours
+many-meds-8-copd,1,A,Albuterol,as_needed,as needed for shortness of breath
+many-meds-8-copd,1,A,Guaifenesin,medicine,Guaifenesin is listed
+many-meds-8-copd,1,A,Guaifenesin,strength,strength 600 mg
+many-meds-8-copd,1,A,Guaifenesin,frequency,every 12 hours
+many-meds-8-copd,1,A,Guaifenesin,as_needed,as needed for cough
+many-meds-8-copd,1,A,Pantoprazole,medicine,Pantoprazole is listed
+many-meds-8-copd,1,A,Pantoprazole,strength,strength 40 mg
+many-meds-8-copd,1,A,Pantoprazole,food,before breakfast
+many-meds-8-copd,1,A,Nicotine patch,medicine,Nicotine patch is listed
+many-meds-8-copd,1,A,Nicotine patch,strength,21 mg
+many-meds-8-copd,1,A,Nicotine patch,frequency,1 time(s) a day
+many-meds-8-copd,1,A,Nicotine patch,warning,do not smoke
+many-meds-8-copd,1,A,,dose,oxygen 2 liters per minute
+many-meds-8-copd,1,A,,warning,no open flames
+many-meds-8-copd,1,A,,follow_up,lung doctor in 2 weeks
+many-meds-8-copd,1,A,,emergency,call 911
+many-meds-8-copd,1,A,,warning,cannot speak in full sentences
+many-meds-8-copd,1,A,,warning,blue lips
+many-meds-8-copd,1,B,,follow_up,lung doctor in 2 weeks
+metformin-label,2,A,,instruction,3 refills
+lisinopril-label,2,A,,instruction,2 refills
+lisinopril-label,2,B,,instruction,2 refills
+cephalexin-liquid,2,A,,instruction,no refills
+cephalexin-liquid,2,B,,instruction,no refills
+pink-eye-shorthand,2,A,Erythromycin,route,inside lower eyelid
+pink-eye-shorthand,2,B,Erythromycin,route,inside lower eyelid
+pneumonia-discharge,2,A,,follow_up,chest X-ray in 6 weeks
+pneumonia-discharge,2,B,,follow_up,chest X-ray in 6 weeks
+uti-age-81,2,A,,warning,cannot keep food or drink down
+uti-age-81,2,B,,warning,cannot keep food or drink down
+diabetes-discharge,2,A,Insulin glargine,frequency,every evening
+diabetes-discharge,2,B,Insulin glargine,frequency,every evening
+med-changes,2,A,Lisinopril,dose,changed from 10 mg
+wound-care,2,A,,warning,fever over 100.4
+wound-care,2,A,,warning,numb fingers
+blood-thinner-fall,2,A,Rivaroxaban,dose,15 mg at first
+blood-thinner-fall,2,A,Rivaroxaban,frequency,2 time(s) a day
+blood-thinner-fall,2,A,Rivaroxaban,duration,for 21 days
+blood-thinner-fall,2,A,Rivaroxaban,dose,then 20 mg
+blood-thinner-fall,2,A,Rivaroxaban,frequency,1 time(s) a day
+liver-transplant-full,2,A,Valganciclovir,medicine,Valganciclovir is listed
+liver-transplant-full,2,A,Valganciclovir,strength,strength 450 mg
+liver-transplant-full,2,A,Valganciclovir,dose,dose 1 tab
+liver-transplant-full,2,A,Valganciclovir,frequency,1 time(s) a day
+liver-transplant-full,2,A,Valganciclovir,food,take with food
+liver-transplant-full,2,A,Sulfamethoxazole-Trimethoprim,medicine,Sulfamethoxazole-Trimethoprim is listed
+liver-transplant-full,2,A,Sulfamethoxazole-Trimethoprim,dose,dose 1 tab
+liver-transplant-full,2,A,Sulfamethoxazole-Trimethoprim,schedule,not taken every day
+liver-transplant-full,2,A,Sulfamethoxazole-Trimethoprim,schedule,"Monday, Wednesday, Friday"
+liver-transplant-full,2,A,Sulfamethoxazole-Trimethoprim,instruction,full glass of water
+liver-transplant-full,2,A,,instruction,weekly blood levels
+liver-transplant-full,2,B,Valganciclovir,medicine,Valganciclovir is listed
+liver-transplant-full,2,B,Valganciclovir,strength,strength 450 mg
+liver-transplant-full,2,B,Valganciclovir,dose,dose 1 tab
+liver-transplant-full,2,B,Valganciclovir,frequency,1 time(s) a day
+liver-transplant-full,2,B,Valganciclovir,food,take with food
+liver-transplant-full,2,B,Sulfamethoxazole-Trimethoprim,medicine,Sulfamethoxazole-Trimethoprim is listed
+liver-transplant-full,2,B,Sulfamethoxazole-Trimethoprim,dose,dose 1 tab
+liver-transplant-full,2,B,Sulfamethoxazole-Trimethoprim,schedule,not taken every day
+liver-transplant-full,2,B,Sulfamethoxazole-Trimethoprim,schedule,"Monday, Wednesday, Friday"
+liver-transplant-full,2,B,Sulfamethoxazole-Trimethoprim,instruction,full glass of water
+liver-transplant-full,2,B,,instruction,weekly blood levels
+liver-transplant-short,2,A,Tacrolimus,frequency,8 AM and 8 PM
+liver-transplant-short,2,A,Prednisone,frequency,in the morning
+stroke-full,2,A,Carvedilol,medicine,Carvedilol is listed
+stroke-full,2,A,Carvedilol,strength,strength 6.25 mg
+stroke-full,2,A,Carvedilol,dose,dose 1 tab
+stroke-full,2,A,Carvedilol,frequency,2 time(s) a day
+stroke-full,2,A,Carvedilol,food,take with food
+stroke-full,2,A,Carvedilol,warning,hold if heart rate under 50
+stroke-full,2,A,Empagliflozin,medicine,Empagliflozin is listed
+stroke-full,2,A,Empagliflozin,strength,strength 10 mg
+stroke-full,2,A,Empagliflozin,dose,dose 1 tab
+stroke-full,2,A,Empagliflozin,frequency,in the morning
+stroke-full,2,A,Furosemide,medicine,Furosemide is listed
+stroke-full,2,A,Furosemide,strength,strength 40 mg
+stroke-full,2,A,Furosemide,dose,dose 1 tab
+stroke-full,2,A,Furosemide,frequency,in the morning
+stroke-full,2,A,Insulin glargine,medicine,Insulin glargine is listed
+stroke-full,2,A,Insulin glargine,dose,dose 18 unit
+stroke-full,2,A,Insulin glargine,frequency,at bedtime
+stroke-full,2,A,Insulin glargine,instruction,rotate sites
+stroke-full,2,A,,instruction,check pulse daily
+stroke-full,2,A,,instruction,stay hydrated
+stroke-full,2,A,,warning,urinary infection signs
+stroke-full,2,A,,instruction,weigh daily
+stroke-full,2,A,,warning,gain over 3 lb in 2 days
+stroke-full,2,A,,instruction,check fasting blood sugar
+stroke-full,2,B,,warning,gain over 3 lb in 2 days
+warfarin-alternating,2,A,Warfarin,schedule,"Monday, Wednesday, Friday"
+warfarin-alternating,2,A,Warfarin,schedule,"Tuesday, Thursday, Saturday, Sunday"
+prednisone-burst-inhaler,2,A,Prednisone,frequency,in the morning
+prednisone-burst-inhaler,2,A,Fluticasone/salmeterol,strength,250/50
+every-other-day,2,A,,warning,hold if not eating or drinking
+every-other-day,2,B,,warning,hold if not eating or drinking
+many-meds-10,2,A,,follow_up,regular doctor in 1 week
+many-meds-10,2,B,,follow_up,regular doctor in 1 week
+many-meds-8-copd,2,A,Albuterol,medicine,Albuterol is listed
+many-meds-8-copd,2,A,Albuterol,strength,strength 90 mcg
+many-meds-8-copd,2,A,Albuterol,dose,dose 2 puff
+many-meds-8-copd,2,A,Albuterol,frequency,every 4 hours
+many-meds-8-copd,2,A,Albuterol,as_needed,as needed for shortness of breath
+many-meds-8-copd,2,A,Guaifenesin,medicine,Guaifenesin is listed
+many-meds-8-copd,2,A,Guaifenesin,strength,strength 600 mg
+many-meds-8-copd,2,A,Guaifenesin,frequency,every 12 hours
+many-meds-8-copd,2,A,Guaifenesin,as_needed,as needed for cough
+many-meds-8-copd,2,A,Pantoprazole,medicine,Pantoprazole is listed
+many-meds-8-copd,2,A,Pantoprazole,strength,strength 40 mg
+many-meds-8-copd,2,A,Pantoprazole,food,before breakfast
+many-meds-8-copd,2,A,Nicotine patch,medicine,Nicotine patch is listed
+many-meds-8-copd,2,A,Nicotine patch,strength,21 mg
+many-meds-8-copd,2,A,Nicotine patch,frequency,1 time(s) a day
+many-meds-8-copd,2,A,Nicotine patch,warning,do not smoke
+many-meds-8-copd,2,A,,dose,oxygen 2 liters per minute
+many-meds-8-copd,2,A,,warning,no open flames
+many-meds-8-copd,2,A,,follow_up,lung doctor in 2 weeks
+many-meds-8-copd,2,A,,emergency,call 911
+many-meds-8-copd,2,A,,warning,cannot speak in full sentences
+many-meds-8-copd,2,A,,warning,blue lips
+many-meds-8-copd,2,B,Albuterol,medicine,Albuterol is listed
+many-meds-8-copd,2,B,Albuterol,strength,strength 90 mcg
+many-meds-8-copd,2,B,Albuterol,dose,dose 2 puff
+many-meds-8-copd,2,B,Albuterol,frequency,every 4 hours
+many-meds-8-copd,2,B,Albuterol,as_needed,as needed for shortness of breath
+many-meds-8-copd,2,B,Guaifenesin,medicine,Guaifenesin is listed
+many-meds-8-copd,2,B,Guaifenesin,strength,strength 600 mg
+many-meds-8-copd,2,B,Guaifenesin,frequency,every 12 hours
+many-meds-8-copd,2,B,Guaifenesin,as_needed,as needed for cough
+many-meds-8-copd,2,B,Pantoprazole,medicine,Pantoprazole is listed
+many-meds-8-copd,2,B,Pantoprazole,strength,strength 40 mg
+many-meds-8-copd,2,B,Pantoprazole,food,before breakfast
+many-meds-8-copd,2,B,Nicotine patch,medicine,Nicotine patch is listed
+many-meds-8-copd,2,B,Nicotine patch,strength,21 mg
+many-meds-8-copd,2,B,Nicotine patch,frequency,1 time(s) a day
+many-meds-8-copd,2,B,Nicotine patch,warning,do not smoke
+many-meds-8-copd,2,B,,dose,oxygen 2 liters per minute
+many-meds-8-copd,2,B,,warning,no open flames
+many-meds-8-copd,2,B,,follow_up,lung doctor in 2 weeks
+many-meds-8-copd,2,B,,emergency,call 911
+many-meds-8-copd,2,B,,warning,cannot speak in full sentences
+many-meds-8-copd,2,B,,warning,blue lips
+heart-surgery-narrative,2,A,,follow_up,surgeon in 2 weeks
+heart-surgery-narrative,2,A,,follow_up,cardiologist in 4 weeks
+heart-surgery-narrative,2,A,,emergency,call 911
+heart-surgery-narrative,2,A,,warning,chest pain
+heart-surgery-narrative,2,A,,warning,severe trouble breathing
+heart-surgery-narrative,2,A,,warning,fainting
+heart-surgery-narrative,2,A,,warning,weakness on one side
+heart-surgery-narrative,2,A,,warning,fever over 101
+heart-surgery-narrative,2,B,,follow_up,surgeon in 2 weeks
+heart-surgery-narrative,2,B,,follow_up,cardiologist in 4 weeks
+heart-surgery-narrative,2,B,,emergency,call 911
+heart-surgery-narrative,2,B,,warning,chest pain
+heart-surgery-narrative,2,B,,warning,severe trouble breathing
+heart-surgery-narrative,2,B,,warning,fainting
+heart-surgery-narrative,2,B,,warning,weakness on one side
+heart-surgery-narrative,2,B,,warning,fever over 101
+allergy-pregnancy,2,A,,warning,penicillin allergy
+allergy-pregnancy,2,A,,warning,severe allergy
+metformin-label,3,A,,instruction,3 refills
+lisinopril-label,3,A,,instruction,2 refills
+lisinopril-label,3,B,,instruction,2 refills
+cephalexin-liquid,3,A,,instruction,no refills
+cephalexin-liquid,3,B,,instruction,no refills
+pink-eye-full,3,A,Erythromycin,route,inside lower eyelid
+pink-eye-full,3,B,Erythromycin,route,inside lower eyelid
+diabetes-discharge,3,A,Metformin,food,with evening meal
+diabetes-discharge,3,A,Insulin glargine,frequency,every evening
+diabetes-discharge,3,A,Insulin glargine,instruction,same time
+diabetes-discharge,3,B,Metformin,food,with evening meal
+diabetes-discharge,3,B,Insulin glargine,frequency,every evening
+diabetes-discharge,3,B,Insulin glargine,instruction,same time
+med-changes,3,A,Lisinopril,dose,changed from 10 mg
+med-changes,3,A,,follow_up,blood test in 1 week
+med-changes,3,A,,follow_up,regular doctor in 2 weeks
+liver-transplant-full,3,B,Tacrolimus,frequency,8 AM and 8 PM
+stroke-full,3,A,Furosemide,medicine,Furosemide is listed
+stroke-full,3,A,Furosemide,strength,strength 40 mg
+stroke-full,3,A,Furosemide,dose,dose 1 tab
+stroke-full,3,A,Furosemide,frequency,in the morning
+stroke-full,3,A,Insulin glargine,medicine,Insulin glargine is listed
+stroke-full,3,A,Insulin glargine,dose,dose 18 unit
+stroke-full,3,A,Insulin glargine,frequency,at bedtime
+stroke-full,3,A,Insulin glargine,instruction,rotate sites
+stroke-full,3,A,,instruction,weigh daily
+stroke-full,3,A,,warning,gain over 3 lb in 2 days
+stroke-full,3,A,,instruction,check fasting blood sugar
+stroke-full,3,B,Furosemide,medicine,Furosemide is listed
+stroke-full,3,B,Furosemide,strength,strength 40 mg
+stroke-full,3,B,Furosemide,dose,dose 1 tab
+stroke-full,3,B,Furosemide,frequency,in the morning
+stroke-full,3,B,Insulin glargine,medicine,Insulin glargine is listed
+stroke-full,3,B,Insulin glargine,dose,dose 18 unit
+stroke-full,3,B,Insulin glargine,frequency,at bedtime
+stroke-full,3,B,Insulin glargine,instruction,rotate sites
+stroke-full,3,B,,instruction,weigh daily
+stroke-full,3,B,,warning,gain over 3 lb in 2 days
+stroke-full,3,B,,instruction,check fasting blood sugar
+stroke-short,3,A,Empagliflozin,frequency,in the morning
+stroke-short,3,A,Furosemide,frequency,in the morning
+stroke-short,3,B,Empagliflozin,frequency,in the morning
+stroke-short,3,B,Furosemide,frequency,in the morning
+prednisone-burst-inhaler,3,A,Prednisone,frequency,in the morning
+prednisone-burst-inhaler,3,B,Prednisone,frequency,in the morning
+colonoscopy-prep,3,A,,warning,"avoid nuts, seeds, corn"
+colonoscopy-prep,3,A,,instruction,clear liquids only 1 day before
+colonoscopy-prep,3,A,,warning,no red or purple liquids
+colonoscopy-prep,3,A,,frequency,5 PM start
+colonoscopy-prep,3,A,,dose,2 liters
+colonoscopy-prep,3,A,,dose,8 ounces every 15 minutes
+colonoscopy-prep,3,A,,frequency,every 15 minutes
+colonoscopy-prep,3,A,,frequency,second part 5 hours before
+colonoscopy-prep,3,A,,warning,nothing by mouth for 2 hours before
+colonoscopy-prep,3,A,,warning,must have a driver
+colonoscopy-prep,3,A,,warning,no driving 24 hours
+colonoscopy-prep,3,B,,warning,nothing by mouth for 2 hours before
+colonoscopy-prep,3,B,,warning,must have a driver
+colonoscopy-prep,3,B,,warning,no driving 24 hours
+many-meds-8-copd,3,A,Pantoprazole,medicine,Pantoprazole is listed
+many-meds-8-copd,3,A,Pantoprazole,strength,strength 40 mg
+many-meds-8-copd,3,A,Pantoprazole,food,before breakfast
+many-meds-8-copd,3,A,Nicotine patch,medicine,Nicotine patch is listed
+many-meds-8-copd,3,A,Nicotine patch,strength,21 mg
+many-meds-8-copd,3,A,Nicotine patch,frequency,1 time(s) a day
+many-meds-8-copd,3,A,Nicotine patch,warning,do not smoke
+many-meds-8-copd,3,A,,dose,oxygen 2 liters per minute
+many-meds-8-copd,3,A,,warning,no open flames
+many-meds-8-copd,3,A,,follow_up,lung doctor in 2 weeks
+many-meds-8-copd,3,A,,emergency,call 911
+many-meds-8-copd,3,A,,warning,cannot speak in full sentences
+many-meds-8-copd,3,A,,warning,blue lips
+many-meds-8-copd,3,B,Pantoprazole,medicine,Pantoprazole is listed
+many-meds-8-copd,3,B,Pantoprazole,strength,strength 40 mg
+many-meds-8-copd,3,B,Pantoprazole,food,before breakfast
+many-meds-8-copd,3,B,Nicotine patch,medicine,Nicotine patch is listed
+many-meds-8-copd,3,B,Nicotine patch,strength,21 mg
+many-meds-8-copd,3,B,Nicotine patch,frequency,1 time(s) a day
+many-meds-8-copd,3,B,Nicotine patch,warning,do not smoke
+many-meds-8-copd,3,B,,dose,oxygen 2 liters per minute
+many-meds-8-copd,3,B,,warning,no open flames
+many-meds-8-copd,3,B,,follow_up,lung doctor in 2 weeks
+many-meds-8-copd,3,B,,emergency,call 911
+many-meds-8-copd,3,B,,warning,cannot speak in full sentences
+many-meds-8-copd,3,B,,warning,blue lips
+heart-surgery-narrative,3,A,Atorvastatin,medicine,Atorvastatin is listed
+heart-surgery-narrative,3,A,Atorvastatin,strength,strength 80 mg
+heart-surgery-narrative,3,A,Atorvastatin,frequency,at bedtime
+heart-surgery-narrative,3,A,Clopidogrel,medicine,Clopidogrel is listed
+heart-surgery-narrative,3,A,Clopidogrel,strength,strength 75 mg
+heart-surgery-narrative,3,A,Clopidogrel,frequency,1 time(s) a day
+heart-surgery-narrative,3,A,Acetaminophen,medicine,Acetaminophen is listed
+heart-surgery-narrative,3,A,Acetaminophen,strength,strength 650 mg
+heart-surgery-narrative,3,A,Acetaminophen,frequency,every 6 hours
+heart-surgery-narrative,3,A,Acetaminophen,as_needed,as needed for pain
+heart-surgery-narrative,3,A,Acetaminophen,warning,no more than 3000 mg in 24 hours
+heart-surgery-narrative,3,A,,warning,no lifting over 10 pounds
+heart-surgery-narrative,3,A,,instruction,lifting limit 6 weeks
+heart-surgery-narrative,3,A,,warning,no driving 4-6 weeks
+heart-surgery-narrative,3,A,,instruction,pillow when coughing
+heart-surgery-narrative,3,A,,warning,no baths or creams
+heart-surgery-narrative,3,A,,instruction,weigh every morning
+heart-surgery-narrative,3,A,,warning,gain over 3 pounds in 2 days
+heart-surgery-narrative,3,A,,follow_up,surgeon in 2 weeks
+heart-surgery-narrative,3,A,,follow_up,cardiologist in 4 weeks
+heart-surgery-narrative,3,A,,emergency,call 911
+heart-surgery-narrative,3,A,,warning,chest pain
+heart-surgery-narrative,3,A,,warning,severe trouble breathing
+heart-surgery-narrative,3,A,,warning,fainting
+heart-surgery-narrative,3,A,,warning,weakness on one side
+heart-surgery-narrative,3,A,,warning,fever over 101
+heart-surgery-narrative,3,A,,warning,drainage
+heart-surgery-narrative,3,B,Clopidogrel,medicine,Clopidogrel is listed
+heart-surgery-narrative,3,B,Clopidogrel,strength,strength 75 mg
+heart-surgery-narrative,3,B,Clopidogrel,frequency,1 time(s) a day
+heart-surgery-narrative,3,B,Acetaminophen,medicine,Acetaminophen is listed
+heart-surgery-narrative,3,B,Acetaminophen,strength,strength 650 mg
+heart-surgery-narrative,3,B,Acetaminophen,frequency,every 6 hours
+heart-surgery-narrative,3,B,Acetaminophen,as_needed,as needed for pain
+heart-surgery-narrative,3,B,Acetaminophen,warning,no more than 3000 mg in 24 hours
+heart-surgery-narrative,3,B,,warning,no lifting over 10 pounds
+heart-surgery-narrative,3,B,,instruction,lifting limit 6 weeks
+heart-surgery-narrative,3,B,,warning,no driving 4-6 weeks
+heart-surgery-narrative,3,B,,instruction,pillow when coughing
+heart-surgery-narrative,3,B,,warning,no baths or creams
+heart-surgery-narrative,3,B,,instruction,weigh every morning
+heart-surgery-narrative,3,B,,warning,gain over 3 pounds in 2 days
+heart-surgery-narrative,3,B,,follow_up,surgeon in 2 weeks
+heart-surgery-narrative,3,B,,follow_up,cardiologist in 4 weeks
+heart-surgery-narrative,3,B,,emergency,call 911
+heart-surgery-narrative,3,B,,warning,chest pain
+heart-surgery-narrative,3,B,,warning,severe trouble breathing
+heart-surgery-narrative,3,B,,warning,fainting
+heart-surgery-narrative,3,B,,warning,weakness on one side
+heart-surgery-narrative,3,B,,warning,fever over 101
+heart-surgery-narrative,3,B,,warning,drainage

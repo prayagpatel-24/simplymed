@@ -11,3 +11,6 @@ backend/eval/results/
 # node
 node_modules/
 frontend/dist/
+
+# research: dry runs are demo output, never data
+backend/eval/experiment/dry_run/

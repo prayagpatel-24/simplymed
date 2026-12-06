@@ -1,0 +1,14 @@
+﻿type,checks,kept_a,kept_b
+as_needed,81,93.8%,96.3%
+dose,258,90.3%,96.5%
+duration,42,97.6%,100.0%
+emergency,42,88.1%,90.5%
+follow_up,69,84.1%,87.0%
+food,87,90.8%,95.4%
+frequency,315,87.6%,94.6%
+instruction,285,89.5%,93.0%
+medicine,333,91.9%,95.8%
+route,12,83.3%,83.3%
+schedule,48,87.5%,91.7%
+strength,237,90.7%,95.8%
+warning,432,89.4%,92.8%

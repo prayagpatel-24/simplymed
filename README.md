@@ -159,6 +159,29 @@ the research paper.
 Add more cases. Aim for 20+, including tricky ones (liquid mL vs mg doses, tapers,
 "every 4-6 hours", conflicting instructions, children and adults 75+).
 
+## Research experiment
+
+Tests whether the safety check and its corrected retry reduce critical omissions.
+
+- **A:** the AI's first answer. **B:** the final answer after the safety layer. Both come
+  from one run of the real pipeline, so each case is compared with itself.
+- `eval/benchmark.py`: 50 made-up cases, each with an answer key of critical details.
+- `eval/grade.py`: scores answers against the key. It shares no code with `app/safety.py`,
+  so the check is not used to grade itself.
+- `eval/experiment.py`: collects the data. Safe to stop and restart.
+- `eval/analyze.py`: makes the tables and a blinded hand-grading sheet.
+
+```powershell
+cd backend
+python -m eval.experiment                # needs AI_PROVIDER and a real key in .env
+python -m eval.analyze                   # writes eval/experiment/analysis/summary.md
+python -m eval.analyze --score-sheet     # after filling in hand_grading_sheet.csv
+```
+
+`--dry-run` tests the scripts with demo output, saved separately. Never report those numbers.
+If you change `app/prompt.py` or `app/safety.py`, start a new data folder: results from
+different versions can't be combined.
+
 ## Project layout
 
 ```
