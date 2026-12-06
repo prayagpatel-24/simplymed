@@ -1,0 +1,38 @@
+# Changelog
+
+## 1.0 (December 2026)
+
+SimplyMed is now a finished tool for real patients, not a research prototype.
+
+**Privacy and safety**
+
+- New **Privacy** and **Terms** pages in plain words, linked from the footer, the input
+  page and the sign-up form.
+- The "made-up examples only" box is replaced by a consent box: SimplyMed only rewords
+  instructions and is not medical advice.
+- More personal details are removed before text goes to the AI: names after Mr./Mrs./Ms.,
+  more birth-date formats, insurance and member IDs, more record numbers, street addresses.
+  Doctors' names, medicines, doses, dates and 911 are kept. New tests in `test_pii.py`.
+- The live site uses Groq only. Gemini's free tier is blocked unless `ALLOW_FREE_GEMINI` is set.
+- **Delete my account** removes the account and everything saved with it.
+- Security headers (Content Security Policy, no framing, no referrer), fonts bundled with
+  the site instead of loaded from Google, and `/api/docs` turned off on the live site.
+- Error messages are plain words; technical details stay in the server log.
+
+**Languages**
+
+- Fixed: care plans stayed partly in English after switching languages. The AI is now told the
+  language at the start, a new safety check flags parts still in English, and it retries once.
+- The Calendar, Help, Feedback, Account, Privacy and Terms pages are translated into all
+  12 languages. Help instructions always use the real button names.
+
+**Other**
+
+- The reading-level panel is hidden (add `?research=1` to the URL to show it).
+- "SimplyMed version 1.0" in the footer.
+- The safety layer experiment (`backend/eval/`) is saved with the project.
+
+## Before 1.0
+
+Research prototype tested with made-up examples: My Care Plan, My Medicines, Calendar with
+`.ics` download, Help chatbot, Feedback, accounts and admins, 12 languages, text size.

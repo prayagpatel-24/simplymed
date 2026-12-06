@@ -1,29 +1,48 @@
 # SimplyMed
 
-A student research prototype that turns confusing prescription labels and discharge
+**Version 1.0.** A free tool that turns confusing prescription labels and discharge
 instructions into a plain-language **My Care Plan**: medicines, what to do, when to get
 help, a checklist, calendar reminders, and questions to ask, with the original words
-always one click away.
+always one click away. Live at https://simplymed.vercel.app/.
 
-> Not medical advice. Use made-up examples only. Never enter real patient information.
+> Not medical advice. SimplyMed only rewords what the care team wrote. Always follow your
+> doctor, nurse or pharmacist, and call 911 in an emergency.
+
+What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 ## How it works
 
 ```
-Browser (React)  ->  FastAPI backend  ->  AI model (Gemini / Groq, free tiers)
+Browser (React)  ->  FastAPI backend  ->  AI model (Groq)
        |                |
-       |                |-- 1. removes names, birth dates, phone numbers, record numbers;
+       |                |-- 1. removes names, birth dates, phone numbers, emails, record,
+       |                |      insurance and Social Security numbers, street addresses;
        |                |      ages 90+ are sent as "90 or older"
        |                |-- 2. asks the AI for a structured care plan (JSON, bullet points)
        |                |-- 3. rule-based safety check: every number, dose, unit,
        |                |      frequency and warning in the original must still be there
-       |                '-- 4. before/after reading-level scores
+       |                '-- 4. before/after reading-level scores (shown only with ?research=1)
        |
        '--> Supabase (optional): sign-in, saved medicines, calendar, age, text size, feedback
 ```
 
-**Privacy.** The server never saves or logs what the user types, and the AI is only sent the
-de-identified text. Signed-in users' medicines, calendar, age and text size are saved in
+**Privacy.** Patients may paste their own real instructions, so the app is built for that:
+
+- Before the first care plan, the person ticks a box saying they understand SimplyMed only
+  rewords instructions and is not medical advice. The **Privacy** and **Terms** pages (footer,
+  input page and sign-up form) explain everything in plain words, in every language.
+- The server never saves or logs what the user types, and the AI is only sent the
+  de-identified text. Removing personal details is a safety net, not a guarantee, so the
+  input page still asks people to leave out names, birth dates and ID numbers.
+- Groq may not train on what is sent. Turn on **Zero Data Retention** in the Groq console
+  (Settings -> Data Controls): the Privacy page says it is on.
+- Gemini's free tier may let Google review what is sent, so it is blocked unless
+  `ALLOW_FREE_GEMINI=true`. Use it for local research runs with made-up text only.
+- Signed-in people can delete their account and everything saved with it (Account page).
+- No analytics or trackers. Fonts are bundled with the site, and `vercel.json` sets a strict
+  Content Security Policy and other security headers.
+
+ Signed-in users' medicines, calendar, age and text size are saved in
 Supabase, protected by Row Level Security so each person only sees their own. Without an
 account, they are kept only in that browser tab and deleted when it closes. The full pasted
 text is never saved on a server; a saved medicine keeps only its own original-words excerpt
@@ -45,7 +64,9 @@ safety check cannot verify them.
   (explains the app and words in your care plan; never gives medical advice).
 - **Feedback**: ease-of-use rating, "did it make sense?", comments. Saved to Supabase.
 - **Settings**: text size (enlarges the words, not the layout), language, delete saved data.
-- **Account**: sign up, sign in, reset password, or continue without an account.
+- **Account**: sign up (ages 13 and up), sign in, reset password, delete your account, or
+  continue without an account.
+- **Privacy** and **Terms** (linked from the footer): what is sent where, and the rules of use.
 - **Admin** (admins only): read and download feedback, add or remove admins by email.
 
 ## Run it on your computer (Windows / VS Code)
@@ -76,21 +97,23 @@ Open http://localhost:5173. Without an AI key it runs in **demo mode**: the "Hos
 discharge" example shows a hand-written answer. Without Supabase values it runs in
 **guest mode**: no accounts, and nothing is kept after the tab closes.
 
-## Connect a free AI model
+## Connect the AI model (Groq)
 
-1. Get a free key from **Google AI Studio** (https://aistudio.google.com/apikey) or
-   **Groq** (https://console.groq.com/keys).
-2. In `backend/.env` (never `.env.example`, which is committed), set `AI_PROVIDER=gemini`
-   (or `groq`) and paste the key.
-3. Restart the backend.
+1. Get a key at https://console.groq.com/keys.
+2. In the Groq console, **Settings -> Data Controls**, turn on **Zero Data Retention**.
+3. In `backend/.env` (never `.env.example`, which is committed), set `AI_PROVIDER=groq`
+   and paste the key as `GROQ_API_KEY`.
+4. Restart the backend.
 
-Model names change often. If you get a "model not found" error, check the provider's
-list of free models and update `GEMINI_MODEL` / `GROQ_MODEL`. If you keep getting "AI is
-busy" (503), try a different model.
+Model names change often. If you get a "model not found" error, check Groq's model list and
+update `GROQ_MODEL` (default `openai/gpt-oss-120b`). People see a plain "SimplyMed is busy"
+message; the details are in the server log.
 
-**Privacy:** free tiers may let the provider review or keep what you send. That is fine
-for made-up examples and another reason never to use real patient data. Tell physician
-testers this too.
+Other settings in `backend/.env`:
+
+- `ALLOW_FREE_GEMINI=true` allows `AI_PROVIDER=gemini` (with `GEMINI_API_KEY` and
+  `GEMINI_MODEL`). Local research runs with made-up text only, never on the live site.
+- `SHOW_API_DOCS=true` shows the API reference at `/api/docs`. Local development only.
 
 **Paid model later:** add a class to `backend/app/providers.py` with the same
 `complete_json` and `complete_text` methods and register it in `get_provider()`.
@@ -99,12 +122,14 @@ testers this too.
 
 1. Create a project at https://supabase.com.
 2. **SQL Editor -> New query**, paste all of `supabase/schema.sql`, and press **Run**.
+   It is safe to run again. Run it again after updating SimplyMed (version 1.0 added the
+   `delete_my_account()` function that the **Delete my account** button needs).
 3. **Project Settings -> API**: copy the **Project URL** and the **anon public** key into
    `frontend/.env` as `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (and into Vercel, below).
 4. **Authentication -> URL Configuration**: set **Site URL** to your Vercel address (and add
    `http://localhost:5173` under Redirect URLs) so the email links come back to SimplyMed.
-5. Optional for testing: **Authentication -> Providers -> Email**, turn off **Confirm email**
-   so testers can sign in right away.
+5. Keep **Authentication -> Providers -> Email -> Confirm email** turned on, so nobody can
+   sign up with an email they do not own.
 
 ### Admins
 
@@ -121,8 +146,7 @@ on conflict (user_id) do nothing;
 ```
 
 It should say "1 row". "0 rows" means no account uses that email yet. After that, admins add
-(and remove) other admins from the Admin tab. Keep **Confirm email** turned on once real
-testers are admins, so nobody can sign up with an email they do not own.
+(and remove) other admins from the Admin tab.
 
 Feedback also appears in **Table Editor -> feedback**, where you can export it to CSV.
 Free projects pause after about a week without use; open the dashboard and resume it.
@@ -135,17 +159,20 @@ separate server. The AI key stays in Vercel's settings, never in the website or 
 1. Sign in at https://vercel.com with GitHub and **Add New -> Project**, then import this repo.
    Leave the settings as they are; `vercel.json` sets the build and the `/api` function.
 2. Before deploying, open **Environment Variables** and add:
-   - `AI_PROVIDER` = `gemini` (or `groq`), plus `GEMINI_API_KEY` and `GEMINI_MODEL`
-     (or `GROQ_API_KEY`)
+   - `AI_PROVIDER` = `groq`, `GROQ_API_KEY`, and optionally `GROQ_MODEL`
    - `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`
+   - Do not set `ALLOW_FREE_GEMINI` or `SHOW_API_DOCS` here.
 3. **Deploy.** Every push to `main` redeploys. Check `https://<your-app>.vercel.app/api/health`.
 4. If you used GitHub Pages before: GitHub repo **Settings -> Pages**, set Source to **None**.
+
+The Content Security Policy in `vercel.json` only allows Supabase at `*.supabase.co`. If you
+give Supabase a custom domain, add it to `connect-src` there, or sign-in will stop working.
 
 ## Tests and evaluation
 
 ```powershell
 cd backend
-pytest                              # safety check, privacy, age and chat tests
+pytest                              # safety check, privacy, language, age and chat tests
 python -m eval.run_eval             # runs all cases in eval/cases.json through the AI
 python -m eval.run_eval --only warfarin
 ```
@@ -153,15 +180,14 @@ python -m eval.run_eval --only warfarin
 `eval/cases.json` holds made-up test cases, each listing details that **must** appear
 in the output, things that must **not** appear anywhere, and (for age cases) things that
 must not be **stated** as fact outside the questions. Every run is saved to `eval/results/`.
-Rerun it whenever you change `app/prompt.py` and compare. These tables can go straight into
-the research paper.
+Rerun it whenever you change `app/prompt.py` and compare.
 
 Add more cases. Aim for 20+, including tricky ones (liquid mL vs mg doses, tapers,
 "every 4-6 hours", conflicting instructions, children and adults 75+).
 
 ## Research experiment
 
-Tests whether the safety check and its corrected retry reduce critical omissions.
+The research paper behind SimplyMed. It tests whether the safety check and its corrected retry reduce critical omissions.
 
 - **A:** the AI's first answer. **B:** the final answer after the safety layer. Both come
   from one run of the real pipeline, so each case is compared with itself.
@@ -194,9 +220,9 @@ backend/
   app/chat.py          Help page chatbot instructions and guardrails
   app/schemas.py       the structured care plan the AI must return
   app/safety.py        rule-based check that no critical detail was lost
-  app/pii.py           removes personal details; groups ages 90+
+  app/pii.py           removes personal details; groups ages 90+ (tests in tests/test_pii.py)
   app/readability.py   Flesch-Kincaid before/after scores
-  app/providers.py     Gemini, Groq, demo mode
+  app/providers.py     Groq, demo mode (Gemini for local research only)
   eval/                test cases and evaluation runner
   tests/               unit tests
 frontend/
@@ -204,14 +230,14 @@ frontend/
   src/store.jsx        saved medicines/calendar/profile (Supabase or this tab)
   src/auth.jsx         sign in / sign up / password reset
   src/ics.js           calendar file builder
+  src/i18n/            text for the 12 languages
   src/styles.css       brighter sage and gold theme with a color per tab
 ```
 
 ## Next steps
 
-- [ ] Connect a working AI key and run the evaluation (compare models)
-- [ ] Create the Supabase project and deploy to Vercel
+- [ ] Share version 1.0 with physicians; review their feedback in Supabase
+- [ ] Have fluent readers check each translation, then remove its "test version" note
 - [ ] Grow `eval/cases.json` to 20+ cases
-- [ ] Share with physician testers; review feedback in Supabase
 - [ ] Live calendar sync (Google Calendar API); the `.ics` download covers the demo
 - [ ] "Family Echo" caregiver view (accounts now exist, so this is possible)
