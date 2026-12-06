@@ -162,3 +162,23 @@ create policy "admins see admins" on public.admins
 drop policy if exists "admins read feedback" on public.feedback;
 create policy "admins read feedback" on public.feedback
   for select to authenticated using (public.is_admin());
+
+-- Delete my account (Account page). Removes the signed-in person's login. Their profile,
+-- medicines, calendar and admin role go with it ("on delete cascade" above). Feedback they
+-- sent stays, without their user id ("on delete set null"). It can only delete the caller.
+create or replace function public.delete_my_account()
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if auth.uid() is null then
+    raise exception 'Not signed in';
+  end if;
+  delete from auth.users where id = auth.uid();
+end;
+$$;
+
+revoke all on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;

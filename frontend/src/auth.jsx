@@ -74,6 +74,12 @@ export function AuthProvider({ children }) {
       return { needsConfirmation: !data.session }
     },
     signOut: () => call(supabase.auth.signOut()),
+    // The database function deletes only the signed-in person (supabase/schema.sql).
+    // Signing out afterwards clears the session this browser still holds.
+    deleteAccount: async () => {
+      await call(supabase.rpc('delete_my_account'))
+      await supabase.auth.signOut({ scope: 'local' })
+    },
     sendReset: (email) =>
       call(supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin })),
     setNewPassword: async (password) => {
