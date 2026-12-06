@@ -231,7 +231,7 @@ frontend/
   src/auth.jsx         sign in / sign up / password reset
   src/ics.js           calendar file builder
   src/i18n/            text for the 12 languages
-  src/styles.css       brighter sage and gold theme with a color per tab
+  src/styles.css       "clean white" sage and gold theme, with a color per tab
 ```
 
 ## Next steps

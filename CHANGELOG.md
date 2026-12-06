@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased: a more modern look
+
+- Calmer "clean white" design: white cards with soft shadows, simpler page headers
+  (icon, title and one line), a lighter sidebar, and solid or soft-green buttons.
+  Every page keeps its own color on its icon and tab.
+- A calm check mark replaces the confetti when a care plan is ready.
+- Medicines on the care plan sit in a grid; emergency signs stay red and first.
+- Arabic layout fixes: sidebar background and no sideways scrolling.
+
 ## 1.0 (December 2026)
 
 SimplyMed is now a finished tool for real patients, not a research prototype.
