@@ -31,7 +31,7 @@ export default function App() {
 
 function Shell() {
   const route = useRoute()
-  const { user, isAdmin } = useAuth()
+  const { user } = useAuth()
   const { t, language } = useI18n()
   const { profile, updateProfile, syncError, imported, dismissImported } = useCareStore()
   const [result, setResult] = useSessionState('simplymed-result', null)
@@ -129,7 +129,7 @@ function Shell() {
           </a>
           <nav aria-label={t('nav.main')}>
             <ul className="tabs">
-              {ROUTES.filter((r) => !r.hidden && (!r.adminOnly || isAdmin)).map((r) => (
+              {ROUTES.filter((r) => !r.hidden && !r.bottom).map((r) => (
                 <li key={r.path}>
                   <a
                     className={`tab tint-${r.tint}`}
@@ -139,9 +139,7 @@ function Shell() {
                     <span className="tab-icon">
                       <Icon name={r.icon} />
                     </span>
-                    <span className="tab-label">
-                      {r.path === '/account' && !user ? t('nav.signIn') : t(`nav.${r.path}`)}
-                    </span>
+                    <span className="tab-label">{t(`nav.${r.path}`)}</span>
                   </a>
                 </li>
               ))}
@@ -150,15 +148,24 @@ function Shell() {
           <div className="sidebar-language">
             <LanguageSelect id="sidebar-language" />
           </div>
-          <p className="account-status">
-            {user ? (
-              <>
-                {t('status.signedIn')} <strong>{user.email}</strong>
-              </>
-            ) : (
-              t('status.guest')
-            )}
-          </p>
+          {/* Settings and the account circle sit at the bottom, apart from the everyday pages. */}
+          <div className="sidebar-bottom">
+            <a className="tab tint-rose" href={href('/settings')} aria-current={route === '/settings' ? 'page' : undefined}>
+              <span className="tab-icon">
+                <Icon name="settings" />
+              </span>
+              <span className="tab-label">{t('nav./settings')}</span>
+            </a>
+            <a className="account-link tint-sage" href={href('/account')} aria-current={route === '/account' ? 'page' : undefined}>
+              <span className="avatar" aria-hidden="true">
+                {user?.email ? user.email[0].toUpperCase() : <Icon name="user" size={20} />}
+              </span>
+              <span className="account-text">
+                <span className="account-label">{user ? t('nav./account') : t('nav.signIn')}</span>
+                {user && <span className="account-detail account-email">{user.email}</span>}
+              </span>
+            </a>
+          </div>
         </aside>
 
         <div className="content">

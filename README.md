@@ -63,11 +63,12 @@ safety check cannot verify them.
 - **Help**: step-by-step guides, fixes for common errors, and the **SimplyMed helper** chatbot
   (explains the app and words in your care plan; never gives medical advice).
 - **Feedback**: ease-of-use rating, "did it make sense?", comments. Saved to Supabase.
-- **Settings**: text size (enlarges the words, not the layout), language, delete saved data.
-- **Account**: sign up (ages 13 and up), sign in, reset password, delete your account, or
+- **Settings** (button at the bottom of the side menu): text size (enlarges the words, not the layout), language, delete saved data.
+- **Account** (the circle at the bottom of the side menu): sign up (ages 13 and up), sign in, reset password, delete your account, or
   continue without an account.
 - **Privacy** and **Terms** (linked from the footer): what is sent where, and the rules of use.
-- **Admin** (admins only): read and download feedback, add or remove admins by email.
+- **Admin** (admins only, from **Admin tools** on the Account page): read and download
+  feedback, add or remove admins by email.
 
 ## Run it on your computer (Windows / VS Code)
 
@@ -133,7 +134,7 @@ Other settings in `backend/.env`:
 
 ### Admins
 
-Admins get an extra **Admin** tab: all feedback (with a CSV download) and a box to make
+Admins see an **Admin tools** card on their Account page. It opens the Admin page: all feedback (with a CSV download) and a box to make
 another person an admin by email. The database enforces this, not the website.
 
 Make the first admin by hand, once. That person must already have signed up in the app.
@@ -146,7 +147,7 @@ on conflict (user_id) do nothing;
 ```
 
 It should say "1 row". "0 rows" means no account uses that email yet. After that, admins add
-(and remove) other admins from the Admin tab.
+(and remove) other admins from the Admin page.
 
 Feedback also appears in **Table Editor -> feedback**, where you can export it to CSV.
 Free projects pause after about a week without use; open the dashboard and resume it.

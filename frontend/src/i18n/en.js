@@ -406,6 +406,10 @@ export default {
   'acc.offTitle': 'Accounts are not turned on yet',
   'acc.offBody': 'You can still use everything. Your medicines and calendar are kept until you close this tab.',
   'acc.signedInTitle': 'You are signed in',
+  // Admin tools stay English, like the Admin page (only admins see them).
+  'acc.adminTitle': 'Admin tools',
+  'acc.adminBody': 'Read feedback and manage who is an admin.',
+  'acc.adminLink': 'Open admin tools',
   'acc.email': 'Email',
   'acc.saved': 'Saved to your account: {meds} medicines and {events} calendar events. Sign in on any device to see them.',
   'acc.choose': 'Choose what to do',

@@ -39,6 +39,16 @@ export default function AccountPage() {
           <p>{t('acc.saved', { meds: medicines.length, events: events.length })}</p>
           <SignOutButton />
         </section>
+        {/* Only admins see this. The database still checks who is an admin (is_admin()). */}
+        {auth.isAdmin && (
+          <section className="card" aria-labelledby="h-admin-tools">
+            <h2 id="h-admin-tools">{t('acc.adminTitle')}</h2>
+            <p>{t('acc.adminBody')}</p>
+            <a className="btn btn-primary" href={href('/admin')}>
+              {t('acc.adminLink')}
+            </a>
+          </section>
+        )}
         <DeleteAccount />
       </div>
     )

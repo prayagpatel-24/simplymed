@@ -39,12 +39,14 @@ export const ROUTES = [
     label: 'Settings',
     icon: 'settings',
     tint: 'rose',
+    bottom: true, // A button at the bottom of the sidebar, not a main tab.
   },
   {
     path: '/account',
     label: 'Account',
     icon: 'user',
     tint: 'sage',
+    bottom: true, // The account circle at the bottom of the sidebar.
   },
   {
     path: '/admin',
@@ -52,6 +54,7 @@ export const ROUTES = [
     icon: 'shield',
     tint: 'teal',
     adminOnly: true,
+    hidden: true, // Admins open it from the Account page.
   },
   // Linked from the footer, the Simplify page and sign-up, not from the side tabs.
   {
