@@ -15,7 +15,14 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile").strip()
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b").strip()
+
+# Gemini's free tier lets Google review what is sent, so it is for local research runs only.
+# Real patient text must go to Groq (contractually no training, Zero Data Retention turned on).
+ALLOW_FREE_GEMINI = os.getenv("ALLOW_FREE_GEMINI", "").strip().lower() in ("1", "true", "yes")
+
+# The API reference pages (/api/docs) are for local development only.
+SHOW_API_DOCS = os.getenv("SHOW_API_DOCS", "").strip().lower() in ("1", "true", "yes")
 
 # Comma-separated list of websites allowed to call the API (the frontend dev server by default).
 # A trailing "/" would never match the browser's Origin header, so it is removed.

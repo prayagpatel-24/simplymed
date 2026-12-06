@@ -1,5 +1,9 @@
 """AI providers. Switch between them with AI_PROVIDER in backend/.env.
 
+Production uses Groq: its contract forbids training on what we send, and Zero Data
+Retention is turned on in the Groq console. Gemini's free tier is blocked unless
+ALLOW_FREE_GEMINI is set, because Google may review free-tier data.
+
 To add a paid provider later (Claude, OpenAI, ...), add a class with the same
 `complete_json(system, user) -> str` and `complete_text(system, messages) -> str`
 methods and register it in get_provider().
@@ -138,33 +142,34 @@ async def _post(url: str, headers: dict, body: dict) -> httpx.Response:
 
 
 def _raise_for_status(r: httpx.Response, label: str) -> None:
+    # Details for the developer go to the server log (status and the provider's error only,
+    # never the patient text). Messages for the patient stay short and plain.
+    if r.status_code < 400:
+        return
+    log.error("%s error %s: %s", label, r.status_code, r.text[:500])
     if r.status_code == 429:
-        raise ProviderError("The free AI limit was reached. Please wait a minute and try again.")
+        raise ProviderError("SimplyMed is very busy right now. Please wait a minute and try again.")
     if r.status_code in (401, 403):
-        log.error("%s error %s: %s", label, r.status_code, r.text[:500])
-        raise ProviderError(
-            f"The {label} API key was refused ({r.status_code}). Check the key "
-            "(backend/.env on your computer, or Environment settings on Render)."
-        )
+        log.error("%s refused the API key. Check the key in backend/.env or the Vercel environment settings.", label)
+        raise ProviderError("SimplyMed cannot reach its AI service right now. Please try again later.")
     if r.status_code in _BUSY:
-        log.error("%s error %s: %s", label, r.status_code, r.text[:500])
-        raise ProviderError(
-            f"The {label} AI is busy or unavailable right now ({r.status_code}). Please try again in a "
-            "minute. If this keeps happening, switch to a different model (GEMINI_MODEL / GROQ_MODEL)."
-        )
-    if r.status_code >= 400:
-        # Log the status and the provider's error only; never the patient text.
-        log.error("%s error %s: %s", label, r.status_code, r.text[:500])
-        raise ProviderError(f"The AI service returned an error ({r.status_code}). Please try again.")
+        raise ProviderError("The AI service is busy right now. Please try again in a minute.")
+    raise ProviderError(f"The AI service returned an error ({r.status_code}). Please try again.")
 
 
 def get_provider() -> BaseProvider:
     if config.AI_PROVIDER == "gemini":
+        if not config.ALLOW_FREE_GEMINI:
+            log.error("AI_PROVIDER=gemini is blocked. Gemini's free tier may keep what is sent, so it is "
+                      "for local research only. Set ALLOW_FREE_GEMINI=true in backend/.env to use it there.")
+            raise ProviderError("SimplyMed is not set up correctly. Please try again later.")
         if not config.GEMINI_API_KEY:
-            raise ProviderError("GEMINI_API_KEY is not set (backend/.env, or the hosting environment settings).")
+            log.error("GEMINI_API_KEY is not set (backend/.env or the hosting environment settings).")
+            raise ProviderError("SimplyMed is not set up correctly. Please try again later.")
         return GeminiProvider(config.GEMINI_API_KEY, config.GEMINI_MODEL)
     if config.AI_PROVIDER == "groq":
         if not config.GROQ_API_KEY:
-            raise ProviderError("GROQ_API_KEY is not set (backend/.env, or the hosting environment settings).")
+            log.error("GROQ_API_KEY is not set (backend/.env or the hosting environment settings).")
+            raise ProviderError("SimplyMed is not set up correctly. Please try again later.")
         return GroqProvider(config.GROQ_API_KEY, config.GROQ_MODEL)
     return MockProvider()

@@ -23,7 +23,12 @@ from .providers import ProviderError, get_provider
 
 logging.basicConfig(level=logging.INFO)
 
-app = FastAPI(title="SimplyMed API", docs_url="/api/docs", openapi_url="/api/openapi.json")
+app = FastAPI(
+    title="SimplyMed API",
+    docs_url="/api/docs" if config.SHOW_API_DOCS else None,
+    redoc_url=None,
+    openapi_url="/api/openapi.json" if config.SHOW_API_DOCS else None,
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=config.ALLOWED_ORIGINS,
@@ -79,8 +84,8 @@ def health():
     try:
         provider = get_provider()
         return {"status": "ok", "provider": provider.name, "model": provider.model}
-    except ProviderError as e:
-        return {"status": "misconfigured", "detail": str(e)}
+    except ProviderError:
+        return {"status": "misconfigured"}
 
 
 @app.post("/api/simplify")
