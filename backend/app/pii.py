@@ -19,7 +19,7 @@ PATTERNS: list[tuple[str, re.Pattern, str]] = [
     # A name never starts with a digit, so "Pt: 78yo M - Dx: ..." (age, not a name) is kept.
     ("name", re.compile(
         r"(?im)^(\s*(?:patient(?:'s)?\s+name|name\s+of\s+patient|patient|name|pt)\s*:\s*)(?!\s*\d)"
-        r"([^\n]*?)(?=\s{2,}|\s+(?:DOB|MRN|Date of Birth|Birth ?date)\b|$)"), r"\1[NAME REMOVED]"),
+        r"(?!\s*\[)([^\n]*?)(?=\s{2,}|\s+(?:DOB|MRN|Date of Birth|Birth ?date)\b|$)"), r"\1[NAME REMOVED]"),
     # Patients are addressed as Mr./Mrs./Ms./Miss/Mx. Doctors ("Dr.") are kept, see above.
     ("name", re.compile(r"\b(Mr|Mrs|Ms|Miss|Mx)\.?\s+[A-Z][a-zA-Z'\-]+(?:\s+[A-Z]\.)?(?:\s+[A-Z][a-zA-Z'\-]+)?"), r"\1. [NAME REMOVED]"),
     ("date of birth", re.compile(rf"(?i)\b(DOB|Date of Birth|D\.O\.B\.|Birth ?date|Born(?: on)?)\s*[:#]?\s*{_DATE}"), r"\1: [REMOVED]"),

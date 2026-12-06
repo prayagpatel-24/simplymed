@@ -47,3 +47,10 @@ def test_plain_instructions_are_untouched():
 def test_everyday_phrases_are_not_addresses():
     text = "Do not drive for 24 hours. Wait 2 hours before you drive. See Dr. Lee in 2 weeks with Dr. Shah."
     assert scrub(text) == (text, [])
+
+
+def test_scrubbing_twice_changes_nothing_more():
+    # A language switch sends the already-cleaned text again.
+    once, removed = scrub(NOTE)
+    assert removed
+    assert scrub(once) == (once, [])
