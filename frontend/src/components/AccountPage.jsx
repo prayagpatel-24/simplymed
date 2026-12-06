@@ -1,17 +1,13 @@
 import { useState } from 'react'
 import PageHeader from './PageHeader.jsx'
 import { useAuth } from '../auth.jsx'
+import { useI18n } from '../i18n/index.jsx'
 import { useCareStore } from '../store.jsx'
 import { href } from '../useRoute.js'
 
-const MODES = {
-  signIn: { title: 'Sign in', button: 'Sign in' },
-  signUp: { title: 'Create a free account', button: 'Create my account' },
-  reset: { title: 'Forgot your password?', button: 'Email me a reset link' },
-}
-
 export default function AccountPage() {
   const auth = useAuth()
+  const { t } = useI18n()
   const { medicines, events } = useCareStore()
 
   if (!auth.configured) {
@@ -19,10 +15,8 @@ export default function AccountPage() {
       <div className="page">
         <PageHeader path="/account" />
         <div className="card">
-          <h2>Accounts are not turned on yet</h2>
-          <p>
-            You can still use everything. Your medicines and calendar are kept until you close this tab.
-          </p>
+          <h2>{t('acc.offTitle')}</h2>
+          <p>{t('acc.offBody')}</p>
           <p className="hint">
             For the person running SimplyMed: add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (see the README).
           </p>
@@ -38,17 +32,14 @@ export default function AccountPage() {
       <div className="page">
         <PageHeader path="/account" />
         <section className="card" aria-labelledby="h-signed-in">
-          <h2 id="h-signed-in">You are signed in</h2>
+          <h2 id="h-signed-in">{t('acc.signedInTitle')}</h2>
           <p>
-            Email: <strong>{auth.user.email}</strong>
+            {t('acc.email')}: <strong>{auth.user.email}</strong>
           </p>
-          <p>
-            Your {medicines.length} {medicines.length === 1 ? 'medicine' : 'medicines'} and {events.length} calendar{' '}
-            {events.length === 1 ? 'event' : 'events'} are saved to your account. Sign in on any device to
-            see them.
-          </p>
+          <p>{t('acc.saved', { meds: medicines.length, events: events.length })}</p>
           <SignOutButton />
         </section>
+        <DeleteAccount />
       </div>
     )
   }
@@ -58,6 +49,7 @@ export default function AccountPage() {
 
 function SignInForms() {
   const auth = useAuth()
+  const { t } = useI18n()
   const [mode, setMode] = useState('signIn')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -83,14 +75,14 @@ function SignInForms() {
       } else if (mode === 'signUp') {
         const { needsConfirmation } = await auth.signUp(email.trim(), password)
         if (needsConfirmation) {
-          setMessage('Almost done! We sent you an email. Tap the link in it, then come back and sign in.')
+          setMessage(t('acc.checkEmail'))
           setMode('signIn')
         } else {
           window.location.hash = '#/medicines'
         }
       } else {
         await auth.sendReset(email.trim())
-        setMessage('If there is an account for that email, we sent a link to reset your password. Check your email.')
+        setMessage(t('acc.resetSent'))
       }
     } catch (err) {
       setError(err.message)
@@ -99,32 +91,30 @@ function SignInForms() {
     }
   }
 
-  const { title, button } = MODES[mode]
-
   return (
     <div className="page">
       <PageHeader path="/account" />
 
-      <div className="segmented" role="group" aria-label="Choose what to do">
+      <div className="segmented" role="group" aria-label={t('acc.choose')}>
         <button type="button" aria-pressed={mode !== 'signUp'} onClick={() => switchTo('signIn')}>
-          I have an account
+          {t('acc.haveAccount')}
         </button>
         <button type="button" aria-pressed={mode === 'signUp'} onClick={() => switchTo('signUp')}>
-          I'm new here
+          {t('acc.new')}
         </button>
       </div>
 
       <form className="card account-form" onSubmit={handleSubmit} aria-labelledby="h-account">
-        <h2 id="h-account">{title}</h2>
+        <h2 id="h-account">{t(`acc.${mode}.title`)}</h2>
         {mode === 'signUp' && (
           <p className="hint">
-            Use a made-up test email if you are trying SimplyMed for the study. Never store real patient
-            information.
+            {t('acc.signUpHint')} <a href={href('/terms')}>{t('footer.terms')}</a> ·{' '}
+            <a href={href('/privacy')}>{t('footer.privacy')}</a>
           </p>
         )}
         <div className="form-field">
           <label htmlFor="account-email" className="field-label">
-            Email
+            {t('acc.email')}
           </label>
           <input
             id="account-email"
@@ -138,7 +128,7 @@ function SignInForms() {
         {mode !== 'reset' && (
           <div className="form-field">
             <label htmlFor="account-password" className="field-label">
-              Password {mode === 'signUp' && '(at least 6 characters)'}
+              {mode === 'signUp' ? t('acc.passwordNew') : t('acc.password')}
             </label>
             <input
               id="account-password"
@@ -164,24 +154,24 @@ function SignInForms() {
         )}
 
         <button type="submit" className="btn btn-primary btn-large" disabled={busy} aria-busy={busy}>
-          {busy ? 'Please wait...' : button}
+          {busy ? t('acc.wait') : t(`acc.${mode}.button`)}
         </button>
 
         <div className="button-row">
           {mode === 'reset' ? (
             <button type="button" className="link-button" onClick={() => switchTo('signIn')}>
-              Back to sign in
+              {t('acc.back')}
             </button>
           ) : (
             <button type="button" className="link-button" onClick={() => switchTo('reset')}>
-              Forgot your password?
+              {t('acc.reset.title')}
             </button>
           )}
         </div>
       </form>
 
       <p>
-        <a href={href('/')}>Continue without an account</a>. Your list is kept only until you close this tab.
+        <a href={href('/')}>{t('acc.continue')}</a>. {t('acc.continueRest')}
       </p>
     </div>
   )
@@ -189,6 +179,7 @@ function SignInForms() {
 
 function NewPasswordForm() {
   const auth = useAuth()
+  const { t } = useI18n()
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -211,10 +202,10 @@ function NewPasswordForm() {
     <div className="page">
       <PageHeader path="/account" />
       <form className="card account-form" onSubmit={handleSubmit} aria-labelledby="h-new-password">
-        <h2 id="h-new-password">Choose a new password</h2>
+        <h2 id="h-new-password">{t('acc.newPwTitle')}</h2>
         <div className="form-field">
           <label htmlFor="new-password" className="field-label">
-            New password (at least 6 characters)
+            {t('acc.newPwLabel')}
           </label>
           <input
             id="new-password"
@@ -232,7 +223,7 @@ function NewPasswordForm() {
           </p>
         )}
         <button type="submit" className="btn btn-primary btn-large" disabled={busy}>
-          Save my new password
+          {t('acc.newPwSave')}
         </button>
       </form>
     </div>
@@ -241,6 +232,7 @@ function NewPasswordForm() {
 
 function SignOutButton() {
   const auth = useAuth()
+  const { t } = useI18n()
   const [error, setError] = useState('')
   return (
     <>
@@ -249,7 +241,7 @@ function SignOutButton() {
         className="btn btn-ghost"
         onClick={() => auth.signOut().catch((err) => setError(err.message))}
       >
-        Sign out
+        {t('acc.signOut')}
       </button>
       {error && (
         <p className="error" role="alert">
@@ -257,5 +249,40 @@ function SignOutButton() {
         </p>
       )}
     </>
+  )
+}
+
+function DeleteAccount() {
+  const auth = useAuth()
+  const { t } = useI18n()
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  async function handleDelete() {
+    if (!window.confirm(t('acc.deleteConfirm'))) return
+    setBusy(true)
+    setError('')
+    try {
+      await auth.deleteAccount()
+      window.location.hash = '#/'
+    } catch (err) {
+      setError(t('acc.deleteError', { error: err.message }))
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section className="card" aria-labelledby="h-delete-account">
+      <h2 id="h-delete-account">{t('acc.deleteTitle')}</h2>
+      <p>{t('acc.deleteBody')}</p>
+      <button type="button" className="btn btn-ghost btn-danger-outline" onClick={handleDelete} disabled={busy} aria-busy={busy}>
+        {busy ? t('acc.wait') : t('acc.deleteTitle')}
+      </button>
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
+    </section>
   )
 }

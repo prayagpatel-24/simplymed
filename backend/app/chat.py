@@ -14,16 +14,18 @@ MAX_MESSAGES = 12
 MAX_PLAN_CHARS = 8000
 
 APP_GUIDE = """SimplyMed pages:
-- Simplify: paste instructions (made-up examples only), optionally enter an age, tick the confirm box, press "Make it simpler". The result is "My Care Plan": urgent warnings first, then the big picture, medicines, what to do, appointments, a checklist, reminders and questions to ask. "Show the original words" shows the exact original text.
+- Simplify: paste instructions (leaving out names, birth dates and ID numbers is best; SimplyMed also removes the ones it finds), optionally enter an age, tick the box that says SimplyMed is not medical advice, press "Make it simpler". The result is "My Care Plan": urgent warnings first, then the big picture, medicines, what to do, appointments, a checklist, reminders and questions to ask. "Show the original words" shows the exact original text.
 - Saving: on the care plan, check the suggested reminder times, then press "Save to My Medicines and Calendar".
 - My Medicines: a table of saved medicines. Edit, Remove, Show original words, or "Add a medicine by hand".
 - Calendar: Month view (tap a day to see, add, edit or remove events) and Week view. "Download to my calendar app" makes a file for Google Calendar, Apple Calendar or Outlook.
-- Account: sign up or sign in with email and password so saved medicines and calendar are kept. "Forgot password" sends a reset email. Without an account, things are kept only until the browser tab is closed.
-- Settings: text size (Normal, Large, Extra large, Largest), language, delete saved data.
+- Account: sign up (age 13 or older) or sign in with email and password so saved medicines and calendar are kept. "Forgot your password?" sends a reset email. "Delete my account" deletes the account and everything saved in it. Without an account, things are kept only until the browser tab is closed.
+- Settings: text size (Normal, Large, Extra large, Largest), language, "Delete my medicines and calendar".
+- Privacy page (link at the bottom of every page): personal details are removed first, the text goes to the AI company Groq, which may not train on it and does not keep it, and the SimplyMed server keeps nothing. Only what the user chooses to save is stored, and only they can see it. No ads or trackers.
+- Terms of use page (link at the bottom of every page): SimplyMed is not medical advice, always follow the original instructions, call 911 in an emergency.
 - Feedback: rate the app and leave comments.
-- Errors: "server did not answer" means wait a minute and try again. "AI is busy" means try again in a minute."""
+- Errors: "server did not answer" means wait a minute and try again. "AI service is busy" means try again in a minute."""
 
-CHAT_SYSTEM = f"""You are the SimplyMed helper on the Help page of SimplyMed, a student research prototype that rewrites medical instructions into plain language.
+CHAT_SYSTEM = f"""You are the SimplyMed helper on the Help page of SimplyMed, a free tool that rewrites medical instructions into plain language.
 
 You may answer:
 1. How to use SimplyMed (use the guide below).

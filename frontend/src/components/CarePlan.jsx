@@ -4,6 +4,8 @@ import EmailPlan from './EmailPlan.jsx'
 import MedicationCard from './MedicationCard.jsx'
 import Original from './Original.jsx'
 import Readability from './Readability.jsx'
+
+const showResearch = new URLSearchParams(window.location.search).get('research') === '1'
 import ReminderBuilder from './ReminderBuilder.jsx'
 import SafetyBanner from './SafetyBanner.jsx'
 import { useI18n } from '../i18n/index.jsx'
@@ -168,7 +170,8 @@ export default function CarePlan({ result, justFinished, onDismissFinished, onSt
         <pre className="original-full" dir="auto">{original}</pre>
       </section>
 
-      <Readability readability={readability} />
+      {/* Reading-level scores are for the research write-up, not for patients: add ?research=1 to the address to see them. */}
+      {showResearch && <Readability readability={readability} />}
 
       <p className="meta no-print">
         {t('plan.madeBy', { who: result.provider === 'mock' ? t('plan.demo') : `${result.provider} (${result.model})` })}{' '}

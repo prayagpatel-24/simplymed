@@ -53,6 +53,21 @@ export const ROUTES = [
     tint: 'teal',
     adminOnly: true,
   },
+  // Linked from the footer, the Simplify page and sign-up, not from the side tabs.
+  {
+    path: '/privacy',
+    label: 'Privacy',
+    icon: 'shield',
+    tint: 'sage',
+    hidden: true,
+  },
+  {
+    path: '/terms',
+    label: 'Terms',
+    icon: 'help',
+    tint: 'sage',
+    hidden: true,
+  },
 ]
 
 const current = () => {

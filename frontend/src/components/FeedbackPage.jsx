@@ -1,26 +1,20 @@
 import { useState } from 'react'
 import PageHeader from './PageHeader.jsx'
+import { useI18n } from '../i18n/index.jsx'
 import { supabase } from '../supabase.js'
 import { ROUTES } from '../useRoute.js'
 
-const EASE = [
-  [1, 'Very hard'],
-  [2, 'Hard'],
-  [3, 'Okay'],
-  [4, 'Easy'],
-  [5, 'Very easy'],
-]
-const MADE_SENSE = [
-  ['yes', 'Yes'],
-  ['partly', 'Partly'],
-  ['no', 'No'],
-]
+// What is saved stays in English, whatever language the page is shown in, so the Admin
+// page and the CSV download can be compared. Only the labels on screen are translated.
+const EASE = [1, 2, 3, 4, 5]
+const MADE_SENSE = ['yes', 'partly', 'no']
 const ROLES = ['Patient', 'Family member or caregiver', 'Doctor, nurse, or pharmacist', 'Other']
 const AGE_GROUPS = ['Under 18', '18 to 44', '45 to 64', '65 to 74', '75 or older']
 
 const empty = { ease: null, madeSense: '', page: 'Whole app', role: '', ageGroup: '', comments: '' }
 
 export default function FeedbackPage() {
+  const { t } = useI18n()
   const [form, setForm] = useState(empty)
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const set = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }))
@@ -47,25 +41,24 @@ export default function FeedbackPage() {
 
       {!supabase && (
         <p className="notice" role="note">
-          Feedback is not connected yet. For the person running SimplyMed: add the Supabase settings
-          described in the README.
+          {t('fb.notConnected')}
         </p>
       )}
 
       {status === 'sent' ? (
         <div className="card success" role="status">
-          <h2>Thank you!</h2>
-          <p>Your feedback was sent. It helps us make SimplyMed easier for everyone.</p>
+          <h2>{t('fb.thanksTitle')}</h2>
+          <p>{t('fb.thanksBody')}</p>
           <button type="button" className="btn btn-ghost" onClick={() => setStatus('idle')}>
-            Send more feedback
+            {t('fb.more')}
           </button>
         </div>
       ) : (
-        <form className="card" onSubmit={handleSubmit} aria-label="Feedback">
+        <form className="card" onSubmit={handleSubmit} aria-label={t('nav./feedback')}>
           <fieldset className="choice-group">
-            <legend className="field-label">How easy was SimplyMed to use? (required)</legend>
+            <legend className="field-label">{t('fb.ease')}</legend>
             <div className="choice-row">
-              {EASE.map(([value, label]) => (
+              {EASE.map((value, i) => (
                 <label key={value} className="choice">
                   <input
                     type="radio"
@@ -75,7 +68,7 @@ export default function FeedbackPage() {
                     required
                   />
                   <span>
-                    <strong>{value}</strong> {label}
+                    <strong>{value}</strong> {t('fb.easeLabels')[i]}
                   </span>
                 </label>
               ))}
@@ -83,9 +76,9 @@ export default function FeedbackPage() {
           </fieldset>
 
           <fieldset className="choice-group">
-            <legend className="field-label">Did the simpler version make sense?</legend>
+            <legend className="field-label">{t('fb.madeSense')}</legend>
             <div className="choice-row">
-              {MADE_SENSE.map(([value, label]) => (
+              {MADE_SENSE.map((value, i) => (
                 <label key={value} className="choice">
                   <input
                     type="radio"
@@ -93,7 +86,7 @@ export default function FeedbackPage() {
                     checked={form.madeSense === value}
                     onChange={() => setForm((f) => ({ ...f, madeSense: value }))}
                   />
-                  <span>{label}</span>
+                  <span>{t('fb.madeSenseLabels')[i]}</span>
                 </label>
               ))}
             </div>
@@ -102,34 +95,40 @@ export default function FeedbackPage() {
           <div className="form-grid">
             <div className="form-field">
               <label htmlFor="fb-page" className="field-label">
-                Which part is this about?
+                {t('fb.page')}
               </label>
               <select id="fb-page" value={form.page} onChange={set('page')}>
-                <option>Whole app</option>
-                {ROUTES.filter((r) => r.path !== '/feedback' && !r.adminOnly).map((r) => (
-                  <option key={r.path}>{r.label}</option>
+                <option value="Whole app">{t('fb.wholeApp')}</option>
+                {ROUTES.filter((r) => r.path !== '/feedback' && !r.adminOnly && !r.hidden).map((r) => (
+                  <option key={r.path} value={r.label}>
+                    {t(`nav.${r.path}`)}
+                  </option>
                 ))}
               </select>
             </div>
             <div className="form-field">
               <label htmlFor="fb-role" className="field-label">
-                I am a... (optional)
+                {t('fb.role')}
               </label>
               <select id="fb-role" value={form.role} onChange={set('role')}>
-                <option value="">Prefer not to say</option>
-                {ROLES.map((r) => (
-                  <option key={r}>{r}</option>
+                <option value="">{t('fb.preferNot')}</option>
+                {ROLES.map((r, i) => (
+                  <option key={r} value={r}>
+                    {t('fb.roles')[i]}
+                  </option>
                 ))}
               </select>
             </div>
             <div className="form-field">
               <label htmlFor="fb-age" className="field-label">
-                My age group (optional)
+                {t('fb.ageGroup')}
               </label>
               <select id="fb-age" value={form.ageGroup} onChange={set('ageGroup')}>
-                <option value="">Prefer not to say</option>
-                {AGE_GROUPS.map((a) => (
-                  <option key={a}>{a}</option>
+                <option value="">{t('fb.preferNot')}</option>
+                {AGE_GROUPS.map((a, i) => (
+                  <option key={a} value={a}>
+                    {t('fb.ageGroups')[i]}
+                  </option>
                 ))}
               </select>
             </div>
@@ -137,7 +136,7 @@ export default function FeedbackPage() {
 
           <div className="form-field">
             <label htmlFor="fb-comments" className="field-label">
-              What was confusing, or what would you change? (optional)
+              {t('fb.comments')}
             </label>
             <textarea
               id="fb-comments"
@@ -148,13 +147,13 @@ export default function FeedbackPage() {
               aria-describedby="fb-comments-hint"
             />
             <p id="fb-comments-hint" className="hint">
-              Please do not include names or medical details.
+              {t('fb.commentsHint')}
             </p>
           </div>
 
           {status === 'error' && (
             <p className="error" role="alert">
-              Your feedback could not be sent. Check your internet connection and try again.
+              {t('fb.error')}
             </p>
           )}
 
@@ -164,7 +163,7 @@ export default function FeedbackPage() {
             disabled={!supabase || !form.ease || status === 'sending'}
             aria-busy={status === 'sending'}
           >
-            {status === 'sending' ? 'Sending...' : 'Send feedback'}
+            {status === 'sending' ? t('fb.sending') : t('fb.send')}
           </button>
         </form>
       )}

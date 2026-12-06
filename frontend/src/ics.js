@@ -53,7 +53,7 @@ export function buildIcs({ doses = [], appointments = [] }) {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//SimplyMed//Student Prototype//EN',
+    'PRODID:-//SimplyMed//SimplyMed 1.0//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
   ]

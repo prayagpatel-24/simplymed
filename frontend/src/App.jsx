@@ -8,6 +8,7 @@ import FeedbackPage from './components/FeedbackPage.jsx'
 import SettingsPage from './components/SettingsPage.jsx'
 import AccountPage from './components/AccountPage.jsx'
 import AdminPage from './components/AdminPage.jsx'
+import { PrivacyPage, TermsPage } from './components/PolicyPages.jsx'
 import Icon from './components/Icon.jsx'
 import { simplify } from './api.js'
 import { AuthProvider, useAuth } from './auth.jsx'
@@ -73,7 +74,9 @@ function Shell() {
     try {
       const data = await simplify({ text: result.original_text, language: target, age: profile.age ?? null })
       if (id !== latestRewrite.current) return
-      setResult(data)
+      // The rewrite starts from text that was already cleaned, so keep the first list of removed details.
+      const removed = [...new Set([...(result.removed_details ?? []), ...(data.removed_details ?? [])])]
+      setResult({ ...data, removed_details: removed })
       setRewrite(null)
     } catch (err) {
       if (id === latestRewrite.current) setRewrite({ language: target, error: err.message })
@@ -128,7 +131,7 @@ function Shell() {
           </a>
           <nav aria-label={t('nav.main')}>
             <ul className="tabs">
-              {ROUTES.filter((r) => !r.adminOnly || isAdmin).map((r) => (
+              {ROUTES.filter((r) => !r.hidden && (!r.adminOnly || isAdmin)).map((r) => (
                 <li key={r.path}>
                   <a
                     className={`tab tint-${r.tint}`}
@@ -183,6 +186,8 @@ function Shell() {
             {route === '/settings' && <SettingsPage textScale={textScale} onTextScaleChange={changeTextScale} />}
             {route === '/account' && <AccountPage />}
             {route === '/admin' && <AdminPage />}
+            {route === '/privacy' && <PrivacyPage />}
+            {route === '/terms' && <TermsPage />}
             {route === '/' &&
               (result ? (
                 <>
@@ -224,6 +229,11 @@ function Shell() {
             <div className="container">
               <p>
                 <strong>{t('footer.title')}</strong> {t('footer.body')}
+              </p>
+              <p className="footer-links">
+                <a href={href('/privacy')}>{t('footer.privacy')}</a>
+                <a href={href('/terms')}>{t('footer.terms')}</a>
+                <span>{t('footer.version')}</span>
               </p>
             </div>
           </footer>

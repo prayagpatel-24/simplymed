@@ -3,6 +3,7 @@ import { simplify } from '../api.js'
 import { LanguageSelect, useI18n } from '../i18n/index.jsx'
 import { SAMPLES, SAMPLE_GROUPS } from '../samples.js'
 import { useCareStore } from '../store.jsx'
+import { href } from '../useRoute.js'
 import PageHeader from './PageHeader.jsx'
 
 const MAX_CHARS = 8000
@@ -49,7 +50,8 @@ export default function InputView({ onResult }) {
       <PageHeader path="/" />
 
       <div className="notice" role="note">
-        <strong>{t('input.noticeStrong')}</strong> {t('input.notice')}
+        <strong>{t('input.noticeStrong')}</strong> {t('input.notice')}{' '}
+        <a href={href('/privacy')}>{t('input.privacyLink')}</a>
       </div>
 
       <form className="card form" onSubmit={handleSubmit}>
@@ -123,6 +125,9 @@ export default function InputView({ onResult }) {
           <input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />
           {t('input.confirm')}
         </label>
+        <p className="hint confirm-links">
+          <a href={href('/privacy')}>{t('footer.privacy')}</a> · <a href={href('/terms')}>{t('footer.terms')}</a>
+        </p>
 
         {error && (
           <p className="error" role="alert">

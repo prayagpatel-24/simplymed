@@ -18,9 +18,12 @@ export default {
   'status.guest': 'Not signed in. Your list is kept until you close this tab.',
   'imported': 'We moved {n} things you saved before signing in into your account.',
   'ok': 'OK',
-  'footer.title': 'SimplyMed is a student research prototype.',
+  'footer.title': 'SimplyMed rewrites medical instructions so they are easier to read.',
   'footer.body':
-    'It rewrites instructions so they are easier to read. It is not medical advice and does not replace your doctor, nurse, or pharmacist. Always follow the original instructions from your care team. In an emergency, call 911.',
+    'It is not medical advice and does not replace your doctor, nurse, or pharmacist. Always follow the original instructions from your care team. In an emergency, call 911.',
+  'footer.privacy': 'Privacy',
+  'footer.terms': 'Terms of use',
+  'footer.version': 'SimplyMed version 1.0',
   'lang.label': 'Language',
   'lang.testNote': 'Languages other than English are test versions. Always compare with your original instructions.',
   'header.overview': 'On this page you can:',
@@ -34,6 +37,10 @@ export default {
   'title./settings': 'Settings',
   'title./account': 'My Account',
   'title./admin': 'Admin',
+  'title./privacy': 'Privacy: how SimplyMed handles your information',
+  'title./terms': 'Terms of use',
+  'nav./privacy': 'Privacy',
+  'nav./terms': 'Terms of use',
   'overview./': [
     'Paste confusing discharge papers or a prescription label.',
     'Get a clear care plan: medicines, what to do, and when to get help.',
@@ -69,6 +76,16 @@ export default {
     'Create a free account with your email.',
     'Reset your password if you forgot it.',
   ],
+  'overview./privacy': [
+    'See what happens to the instructions you paste.',
+    'See what is saved, and where.',
+    'Learn how to delete your information.',
+  ],
+  'overview./terms': [
+    'What SimplyMed is, and what it is not.',
+    'Why you should always check your original instructions.',
+    'Rules for accounts.',
+  ],
   'overview./admin': [
     'Read the feedback people sent.',
     'Download the feedback as a spreadsheet.',
@@ -76,8 +93,9 @@ export default {
   ],
 
   // Simplify page
-  'input.noticeStrong': 'Use made-up examples only.',
-  'input.notice': 'This is a student research prototype. Please do not paste real names, birth dates, or record numbers.',
+  'input.noticeStrong': 'Protect your privacy.',
+  'input.notice': 'You can leave out names, birth dates, and ID numbers. SimplyMed removes the ones it finds before anything is sent to the AI.',
+  'input.privacyLink': 'How SimplyMed handles your information',
   'input.examples': 'Try an example',
   'input.pickExample': 'Choose an example...',
   'input.useExample': 'Use this example',
@@ -89,7 +107,7 @@ export default {
   'input.ageInvalid': 'Please enter an age from 0 to 120, or leave it empty.',
   'input.language': 'Language',
   'input.languageHint': 'The app and your care plan use this language.',
-  'input.confirm': "I confirm this is a made-up example, not a real person's medical information.",
+  'input.confirm': 'I understand that SimplyMed only rewords my instructions. It is not medical advice.',
   'input.submit': 'Make it simpler',
   'input.working': 'Working on it... this can take up to 30 seconds',
 
@@ -161,7 +179,7 @@ export default {
   'email.copyFailed': 'Could not copy.',
   'email.long': 'If the email looks cut off, press "Copy the care plan" and paste it into the email.',
   'email.subject': 'My SimplyMed care plan',
-  'email.disclaimer': 'Made with SimplyMed, a student research prototype. It is not medical advice. Always follow the original instructions from your care team. In an emergency, call 911.',
+  'email.disclaimer': 'Made with SimplyMed. It is not medical advice. Always follow the original instructions from your care team. In an emergency, call 911.',
 
   // Reminders on the care plan
   'rem.title': 'Save my medicines and reminders',
@@ -259,4 +277,294 @@ export default {
   'text.large': 'Large',
   'text.xl': 'Extra large',
   'text.xxl': 'Largest',
+
+  // Help page
+  'help.howTo': 'How to...',
+  // [[key]] shows that key's text, so the steps always name the buttons exactly as they appear.
+  'help.topics': [
+    {
+      title: 'Make my instructions simpler',
+      steps: [
+        'Tap "[[nav./]]" on the side.',
+        'Paste the instructions into the big box, or tap an example.',
+        'If you like, type the age of the person taking the medicine.',
+        'Tick the box to show you understand SimplyMed is not medical advice.',
+        'Tap "[[input.submit]]". It can take up to 30 seconds.',
+      ],
+    },
+    {
+      title: 'Save my medicines and reminders',
+      steps: [
+        'Make a care plan first (see above).',
+        'Scroll down to "[[rem.title]]".',
+        'Check the reminder times. They are only suggestions, so change them to match your instructions.',
+        'Tap "[[rem.save]]".',
+      ],
+    },
+    {
+      title: 'Change or remove a medicine',
+      steps: [
+        'Tap "[[nav./medicines]]" on the side.',
+        'Find the medicine in the table.',
+        'Tap "[[meds.edit]]" to change it, or "[[meds.remove]]" to delete it.',
+        'Tap "[[meds.showOriginal]]" to see exactly what the label said.',
+      ],
+    },
+    {
+      title: 'Use the calendar',
+      steps: [
+        'Tap "[[nav./calendar]]" on the side.',
+        'Tap "[[cal.month]]" to see the whole month, or "[[cal.week]]" to see one week.',
+        'In the month view, tap a day to see what is planned.',
+        'Tap "[[cal.add]]", "[[meds.edit]]", or "[[meds.remove]]" to make changes.',
+      ],
+    },
+    {
+      title: 'Add reminders to my phone or computer calendar',
+      steps: [
+        'Tap "[[nav./calendar]]" on the side.',
+        'Tap "[[cal.download]]".',
+        'Open the file that downloads. Your phone or computer asks to add the events.',
+        'This works with Google Calendar, Apple Calendar, and Outlook.',
+      ],
+    },
+    {
+      title: 'Make the words bigger',
+      steps: [
+        'Tap "[[nav./settings]]" on the side.',
+        'Under "[[text.size]]", tap "[[text.large]]", "[[text.xl]]", or "[[text.xxl]]".',
+      ],
+    },
+    {
+      title: 'Keep my list for next time (account)',
+      steps: [
+        'Tap "[[nav.signIn]]" on the side.',
+        'Tap "[[acc.new]]" and enter your email and a password.',
+        'You may get an email. Tap the link in it, then sign in.',
+        'If you forget your password, tap "[[acc.reset.title]]" on the sign-in page.',
+      ],
+    },
+    {
+      title: 'Delete my information',
+      steps: [
+        'To delete your saved medicines and calendar, tap "[[nav./settings]]", then "[[settings.delete]]".',
+        'To delete your whole account, sign in, tap "[[nav./account]]", then "[[acc.deleteTitle]]".',
+      ],
+    },
+  ],
+  'help.problemsTitle': 'Something went wrong?',
+  // The quoted messages come from the server in English, so they stay in English in every language.
+  'help.problems': [
+    ['"The SimplyMed server did not answer"', 'Wait a moment, then try again. Check that you are connected to the internet.'],
+    ['"The AI service is busy right now"', 'Many people are using SimplyMed. Wait 1 minute and try again.'],
+    ['"Too many requests"', 'You can make about 10 requests a minute. Wait 1 minute and try again.'],
+    ['"[[input.submit]]" is gray and does nothing', 'Paste at least a few words, and tick the box above the button.'],
+    ['My medicines disappeared', 'Without an account, your list is deleted when you close the tab. Sign in to keep it.'],
+    ['The words are too small', 'Go to [[nav./settings]] and choose a bigger text size.'],
+  ],
+  'help.stuck': 'Still stuck?',
+  'help.stuckLink': 'Tell us on the Feedback page',
+  'help.stuckRest': 'or ask the helper below.',
+
+  'chat.title': 'Ask the SimplyMed helper',
+  'chat.welcome':
+    '- Hi! I can help you use SimplyMed.\n- I can also explain words in your care plan.\n- I cannot give medical advice. For that, ask your pharmacist or doctor.',
+  'chat.noticeStrong': 'This is not medical advice.',
+  'chat.notice':
+    'The helper explains how SimplyMed works and what words mean. For questions about your health or medicines, ask your pharmacist or doctor. In an emergency, call 911.',
+  'chat.log': 'Conversation',
+  'chat.you': 'You',
+  'chat.helper': 'Helper',
+  'chat.thinking': 'Thinking...',
+  'chat.question': 'Your question',
+  'chat.placeholder': 'For example: What does "as needed" mean?',
+  'chat.includePlan': 'Let the helper read my current care plan',
+  'chat.send': 'Send',
+
+  // Feedback page
+  'fb.notConnected': 'Feedback is not turned on yet.',
+  'fb.thanksTitle': 'Thank you!',
+  'fb.thanksBody': 'Your feedback was sent. It helps us make SimplyMed easier for everyone.',
+  'fb.more': 'Send more feedback',
+  'fb.ease': 'How easy was SimplyMed to use? (required)',
+  'fb.easeLabels': ['Very hard', 'Hard', 'Okay', 'Easy', 'Very easy'],
+  'fb.madeSense': 'Did the simpler version make sense?',
+  'fb.madeSenseLabels': ['Yes', 'Partly', 'No'],
+  'fb.page': 'Which part is this about?',
+  'fb.wholeApp': 'Whole app',
+  'fb.role': 'I am a... (optional)',
+  'fb.roles': ['Patient', 'Family member or caregiver', 'Doctor, nurse, or pharmacist', 'Other'],
+  'fb.ageGroup': 'My age group (optional)',
+  'fb.ageGroups': ['Under 18', '18 to 44', '45 to 64', '65 to 74', '75 or older'],
+  'fb.preferNot': 'Prefer not to say',
+  'fb.comments': 'What was confusing, or what would you change? (optional)',
+  'fb.commentsHint': 'Please do not include names or medical details.',
+  'fb.error': 'Your feedback could not be sent. Check your internet connection and try again.',
+  'fb.sending': 'Sending...',
+  'fb.send': 'Send feedback',
+
+  // Account page
+  'acc.offTitle': 'Accounts are not turned on yet',
+  'acc.offBody': 'You can still use everything. Your medicines and calendar are kept until you close this tab.',
+  'acc.signedInTitle': 'You are signed in',
+  'acc.email': 'Email',
+  'acc.saved': 'Saved to your account: {meds} medicines and {events} calendar events. Sign in on any device to see them.',
+  'acc.choose': 'Choose what to do',
+  'acc.haveAccount': 'I have an account',
+  'acc.new': "I'm new here",
+  'acc.signIn.title': 'Sign in',
+  'acc.signIn.button': 'Sign in',
+  'acc.signUp.title': 'Create a free account',
+  'acc.signUp.button': 'Create my account',
+  'acc.reset.title': 'Forgot your password?',
+  'acc.reset.button': 'Email me a reset link',
+  'acc.signUpHint': 'You must be 13 or older. By creating an account, you agree to the Terms of use. See how your information is kept on the Privacy page.',
+  'acc.password': 'Password',
+  'acc.passwordNew': 'Password (at least 6 characters)',
+  'acc.checkEmail': 'Almost done! We sent you an email. Tap the link in it, then come back and sign in.',
+  'acc.resetSent': 'If there is an account for that email, we sent a link to reset your password. Check your email.',
+  'acc.wait': 'Please wait...',
+  'acc.back': 'Back to sign in',
+  'acc.continue': 'Continue without an account',
+  'acc.continueRest': 'Your list is kept only until you close this tab.',
+  'acc.newPwTitle': 'Choose a new password',
+  'acc.newPwLabel': 'New password (at least 6 characters)',
+  'acc.newPwSave': 'Save my new password',
+  'acc.signOut': 'Sign out',
+  'acc.deleteTitle': 'Delete my account',
+  'acc.deleteBody': 'This deletes your account and everything saved in it: medicines, calendar, age, and text size. It cannot be undone.',
+  'acc.deleteConfirm': 'Delete your account and everything saved in it? This cannot be undone.',
+  'acc.deleteError': 'Your account could not be deleted. {error}',
+
+  // Calendar page
+  'cal.loading': 'Loading your calendar...',
+  'cal.emptyStrong': 'Nothing on your calendar yet.',
+  'cal.emptyRest': ', pick your reminder times, then choose "[[rem.save]]". You can also add an event by hand.',
+  'cal.view': 'Calendar view',
+  'cal.month': 'Month',
+  'cal.week': 'Week',
+  'cal.add': 'Add an event',
+  'cal.addOn': 'Add an event on {date}',
+  'cal.change': 'Change "{title}"',
+  'cal.removeOne': 'Remove "{title}"?',
+  'cal.removeRepeat': 'Remove "{title}"? This removes it from all {n} days.',
+  'cal.download': 'Download to my calendar app',
+  'cal.downloadHint': 'The download works with Google Calendar, Apple Calendar, and Outlook. Open the file to add the reminders there.',
+  'cal.chooseMonth': 'Choose a month',
+  'cal.prevMonth': 'Previous month',
+  'cal.thisMonth': 'This month',
+  'cal.nextMonth': 'Next month',
+  'cal.chooseWeek': 'Choose a week',
+  'cal.prevWeek': 'Previous week',
+  'cal.thisWeek': 'This week',
+  'cal.nextWeek': 'Next week',
+  'cal.weekRange': '{start} to {end}',
+  'cal.nothing': 'Nothing planned.',
+  'cal.count0': 'nothing planned',
+  'cal.count1': '1 item',
+  'cal.countN': '{n} items',
+  'cal.more': '+{n} more',
+  'cal.what': 'What',
+  'cal.date': 'Date (first day)',
+  'cal.time': 'Time (leave empty for all day)',
+  'cal.repeatDaily': 'Repeat every day for how many days?',
+  'cal.repeatTotal': 'Repeat for how many days in total?',
+  'cal.onlyOn': 'Only on {days}. To change the days, use "[[meds.changeTimes]]" on the [[nav./medicines]] page.',
+  'cal.notes': 'Notes',
+
+  // Privacy and Terms pages
+  'policy.updated': 'Last updated: December 2026',
+  'policy.official': 'This page is a translation. If anything is unclear, the English version is the official one.',
+  'privacy.sections': [
+    {
+      title: 'What happens to the instructions you paste',
+      items: [
+        'SimplyMed first removes personal details it can find, like names, birth dates, phone numbers, addresses, and ID numbers.',
+        'Then it sends the rest of the text to Groq, the company that runs the AI model, to write your care plan.',
+        'Groq is not allowed to use what we send to train AI models. We turned on Groq\'s "Zero Data Retention" setting, so Groq does not keep it.',
+        'The SimplyMed server does not save or record what you paste.',
+      ],
+    },
+    {
+      title: 'What is saved, and where',
+      items: [
+        'Without an account, your care plan, medicines, and calendar stay only in this browser tab. They are deleted when you close the tab.',
+        'With an account, only what you choose to save is kept: your medicines, reminders, age, and text size. It is stored in Supabase, our database service.',
+        'Each saved medicine keeps the original words for that medicine, so you can always compare. Your full pasted instructions are never saved.',
+        'Database rules make sure only you can see your saved information.',
+        'Your language choice is remembered on this device.',
+      ],
+    },
+    {
+      title: 'Email, the helper, and feedback',
+      items: [
+        '"[[email.title]]" opens your own email app. SimplyMed never sends or sees the email.',
+        'Questions you ask the SimplyMed helper (and your care plan, if you allow it) go to Groq the same way, with the same personal details removed first.',
+        'Feedback you send is saved so we can improve SimplyMed. Please do not put names or medical details in it.',
+      ],
+    },
+    {
+      title: 'What we never do',
+      items: [
+        'No ads, no analytics, and no trackers.',
+        'We never sell your information or share it with anyone else.',
+      ],
+    },
+    {
+      title: 'Delete your information',
+      items: [
+        '[[nav./settings]]: "[[settings.delete]]".',
+        '[[nav./account]]: "[[acc.deleteTitle]]" removes your account and everything saved in it.',
+        'Questions? Write to us on the Feedback page.',
+      ],
+    },
+  ],
+  'terms.sections': [
+    {
+      title: 'What SimplyMed is',
+      items: [
+        'A free tool that rewrites medical instructions your care team already gave you into plain language.',
+        'It is not medical advice. It does not diagnose, recommend treatment, or change doses.',
+      ],
+    },
+    {
+      title: 'Always check the original',
+      items: [
+        'Always follow the original instructions from your doctor, nurse, or pharmacist.',
+        'The AI can make mistakes. SimplyMed checks numbers, doses, and warnings automatically, but it cannot catch everything.',
+        'If the simpler version looks different from the original, trust the original and ask your care team.',
+        'Reminder times are only suggestions. You choose the final times.',
+      ],
+    },
+    {
+      title: 'Emergencies',
+      items: ['Do not use SimplyMed in an emergency. Call 911.'],
+    },
+    {
+      title: 'Accounts',
+      items: [
+        'You must be 13 or older to create an account. If you are under 18, use SimplyMed with a parent or guardian.',
+        'Keep your password private. You can delete your account at any time.',
+      ],
+    },
+    {
+      title: 'Fair use',
+      items: [
+        'Do not use SimplyMed to harm others, to overload it, or to try to see other people\'s information.',
+      ],
+    },
+    {
+      title: 'Languages',
+      items: [
+        'Languages other than English are still being checked by fluent readers. Always compare with your original instructions.',
+      ],
+    },
+    {
+      title: 'Changes',
+      items: [
+        'SimplyMed is free and is offered as it is. We cannot promise it will always work or never make a mistake.',
+        'We may update SimplyMed and these terms. The date at the top shows the last change.',
+      ],
+    },
+  ],
 }

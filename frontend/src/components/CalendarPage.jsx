@@ -4,7 +4,7 @@ import {
   startOfMonth, startOfWeek, todayKey,
 } from '../calendar.js'
 import { buildIcs, downloadFile, toLocalDate } from '../ics.js'
-import { getLocale } from '../i18n/index.jsx'
+import { fillLabels, getLocale, useI18n } from '../i18n/index.jsx'
 import { firstMatchingDate, weekdayName } from '../schedule.js'
 import { useCareStore } from '../store.jsx'
 import { href } from '../useRoute.js'
@@ -15,9 +15,16 @@ const blankEvent = (date) => ({ kind: 'other', title: '', date, time: '', repeat
 
 const longDate = (key, options) => toLocalDate(key).toLocaleDateString(getLocale(), options)
 
-const countLabel = (n) => (n === 0 ? 'nothing planned' : `${n} ${n === 1 ? 'item' : 'items'}`)
-
 export default function CalendarPage() {
+  const { t } = useI18n()
+  const countLabel = (n) => (n === 0 ? t('cal.count0') : n === 1 ? t('cal.count1') : t('cal.countN', { n }))
+  // Saved reminders are called "Take <medicine>" (in the language used when they were saved).
+  // The month grid is small, so it shows just the medicine name.
+  const prefixes = ['Take ', `${t('rem.take', { name: '' }).trim()} `]
+  const chipText = (title) => {
+    const prefix = prefixes.find((p) => p.trim() && title.startsWith(p))
+    return prefix ? title.slice(prefix.length) : title
+  }
   const { events, loading, addEvent, updateEvent, removeEvent } = useCareStore()
   const [view, setView] = usePersistentState('simplymed-calendar-view', 'month')
   const [monthStart, setMonthStart] = useState(() => startOfMonth(todayKey()))
@@ -49,8 +56,8 @@ export default function CalendarPage() {
   function handleRemove(event) {
     const repeats = Number(event.repeatDays) > 1
     const message = repeats
-      ? `Remove "${event.title}"? This removes it from all ${event.repeatDays} days.`
-      : `Remove "${event.title}"?`
+      ? t('cal.removeRepeat', { title: event.title, n: event.repeatDays })
+      : t('cal.removeOne', { title: event.title })
     if (window.confirm(message)) removeEvent(event.id)
   }
 
@@ -83,10 +90,10 @@ export default function CalendarPage() {
             {e.notes && <p className="hint">{e.notes}</p>}
             <div className="button-row small">
               <button type="button" className="btn btn-ghost" onClick={() => startEdit(e.id)}>
-                Edit <span className="visually-hidden">{e.title}</span>
+                {t('meds.edit')} <span className="visually-hidden">{e.title}</span>
               </button>
               <button type="button" className="btn btn-ghost btn-danger-outline" onClick={() => handleRemove(e)}>
-                Remove <span className="visually-hidden">{e.title}</span>
+                {t('meds.remove')} <span className="visually-hidden">{e.title}</span>
               </button>
             </div>
           </div>
@@ -103,7 +110,7 @@ export default function CalendarPage() {
         <EventForm
           key={editing?.id ?? `new-${addingOn}`}
           initial={editing ?? blankEvent(addingOn)}
-          title={editing ? `Change "${editing.title}"` : 'Add an event'}
+          title={editing ? t('cal.change', { title: editing.title }) : t('cal.add')}
           onSave={(data) => {
             if (editing) updateEvent(editing.id, data)
             else addEvent(data)
@@ -117,50 +124,48 @@ export default function CalendarPage() {
 
       {loading && (
         <p className="card" role="status">
-          Loading your calendar...
+          {t('cal.loading')}
         </p>
       )}
 
       {!loading && events.length === 0 && !formOpen && (
         <div className="card empty">
           <p>
-            <strong>Nothing on your calendar yet.</strong> <a href={href('/')}>Simplify some instructions</a>,
-            pick your reminder times, then choose <strong>Save to My Medicines and Calendar</strong>. You can
-            also add an event by hand.
+            <strong>{t('cal.emptyStrong')}</strong> <a href={href('/')}>{t('meds.emptyLink')}</a>
+            {fillLabels(t, t('cal.emptyRest'))}
           </p>
         </div>
       )}
 
       <div className="toolbar">
-        <div className="segmented" role="group" aria-label="Calendar view">
+        <div className="segmented" role="group" aria-label={t('cal.view')}>
           <button type="button" aria-pressed={view === 'month'} onClick={() => setView('month')}>
-            Month
+            {t('cal.month')}
           </button>
           <button type="button" aria-pressed={view === 'week'} onClick={() => setView('week')}>
-            Week
+            {t('cal.week')}
           </button>
         </div>
         <div className="button-row">
           {!formOpen && (
             <button type="button" className="btn btn-primary" onClick={() => startAdd(selectedDay)}>
-              Add an event
+              {t('cal.add')}
             </button>
           )}
           <button type="button" className="btn btn-ghost" onClick={handleDownload} disabled={events.length === 0}>
-            Download to my calendar app
+            {t('cal.download')}
           </button>
         </div>
       </div>
       <p className="hint">
-        The download works with Google Calendar, Apple Calendar, and Outlook. Open the file to add the
-        reminders there.
+        {t('cal.downloadHint')}
       </p>
 
       {view === 'month' ? (
         <>
-          <nav className="week-nav" aria-label="Choose a month">
+          <nav className="week-nav" aria-label={t('cal.chooseMonth')}>
             <button type="button" className="btn btn-ghost" onClick={() => setMonthStart(addMonths(monthStart, -1))}>
-              Previous month
+              {t('cal.prevMonth')}
             </button>
             <button
               type="button"
@@ -170,10 +175,10 @@ export default function CalendarPage() {
                 setSelectedDay(todayKey())
               }}
             >
-              This month
+              {t('cal.thisMonth')}
             </button>
             <button type="button" className="btn btn-ghost" onClick={() => setMonthStart(addMonths(monthStart, 1))}>
-              Next month
+              {t('cal.nextMonth')}
             </button>
           </nav>
 
@@ -206,10 +211,10 @@ export default function CalendarPage() {
                           <span className="day-number">{Number(key.slice(8))}</span>
                           {items.slice(0, 2).map((e) => (
                             <span key={e.id} className={`chip chip-${e.kind}`}>
-                              {e.title.replace(/^Take /, '')}
+                              {chipText(e.title)}
                             </span>
                           ))}
-                          {items.length > 2 && <span className="chip chip-more">+{items.length - 2} more</span>}
+                          {items.length > 2 && <span className="chip chip-more">{t('cal.more', { n: items.length - 2 })}</span>}
                           {items.length > 0 && <span className="day-count">{items.length}</span>}
                         </button>
                       </td>
@@ -223,10 +228,10 @@ export default function CalendarPage() {
           {expandEvents(events, selectedDay, 1).map(({ key, items }) => (
             <section key={key} className="card day day-selected" aria-labelledby="selected-day">
               <h2 id="selected-day">{dayHeading(key)}</h2>
-              {items.length === 0 ? <p className="hint">Nothing planned.</p> : itemList(items)}
+              {items.length === 0 ? <p className="hint">{t('cal.nothing')}</p> : itemList(items)}
               {!formOpen && (
                 <button type="button" className="btn btn-ghost" onClick={() => startAdd(key)}>
-                  Add an event on {longDate(key, { month: 'long', day: 'numeric' })}
+                  {t('cal.addOn', { date: longDate(key, { month: 'long', day: 'numeric' }) })}
                 </button>
               )}
             </section>
@@ -234,25 +239,27 @@ export default function CalendarPage() {
         </>
       ) : (
         <>
-          <nav className="week-nav" aria-label="Choose a week">
+          <nav className="week-nav" aria-label={t('cal.chooseWeek')}>
             <button type="button" className="btn btn-ghost" onClick={() => setWeekStart(addDays(weekStart, -7))}>
-              Previous week
+              {t('cal.prevWeek')}
             </button>
             <button type="button" className="btn btn-ghost" onClick={() => setWeekStart(startOfWeek(todayKey()))}>
-              This week
+              {t('cal.thisWeek')}
             </button>
             <button type="button" className="btn btn-ghost" onClick={() => setWeekStart(addDays(weekStart, 7))}>
-              Next week
+              {t('cal.nextWeek')}
             </button>
           </nav>
           <h2 className="week-label" aria-live="polite">
-            {longDate(weekStart, { month: 'long', day: 'numeric' })} to{' '}
-            {longDate(addDays(weekStart, 6), { month: 'long', day: 'numeric', year: 'numeric' })}
+            {t('cal.weekRange', {
+              start: longDate(weekStart, { month: 'long', day: 'numeric' }),
+              end: longDate(addDays(weekStart, 6), { month: 'long', day: 'numeric', year: 'numeric' }),
+            })}
           </h2>
           {expandEvents(events, weekStart, 7).map(({ key, items }) => (
             <section key={key} className={`card day${key === todayKey() ? ' day-today' : ''}`} aria-labelledby={`day-${key}`}>
               <h3 id={`day-${key}`}>{dayHeading(key)}</h3>
-              {items.length === 0 ? <p className="hint">Nothing planned.</p> : itemList(items)}
+              {items.length === 0 ? <p className="hint">{t('cal.nothing')}</p> : itemList(items)}
             </section>
           ))}
         </>
@@ -262,6 +269,7 @@ export default function CalendarPage() {
 }
 
 function EventForm({ initial, title, onSave, onCancel }) {
+  const { t } = useI18n()
   const [form, setForm] = useState(() => ({ ...initial, time: initial.time ?? '', repeatDays: initial.repeatDays ?? '' }))
   const set = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }))
 
@@ -281,38 +289,37 @@ function EventForm({ initial, title, onSave, onCancel }) {
     <form className="card event-form" onSubmit={handleSubmit} aria-label={title}>
       <h2>{title}</h2>
       <div className="form-field">
-        <label htmlFor="event-title" className="field-label">What</label>
+        <label htmlFor="event-title" className="field-label">{t('cal.what')}</label>
         <input id="event-title" type="text" value={form.title} onChange={set('title')} required />
       </div>
       <div className="form-grid">
         <div className="form-field">
-          <label htmlFor="event-date" className="field-label">Date (first day)</label>
+          <label htmlFor="event-date" className="field-label">{t('cal.date')}</label>
           <input id="event-date" type="date" value={form.date} onChange={set('date')} required />
         </div>
         <div className="form-field">
-          <label htmlFor="event-time" className="field-label">Time (leave empty for all day)</label>
+          <label htmlFor="event-time" className="field-label">{t('cal.time')}</label>
           <input id="event-time" type="time" value={form.time} onChange={set('time')} />
         </div>
         <div className="form-field">
           <label htmlFor="event-repeat" className="field-label">
-            {form.weekdays?.length ? 'Repeat for how many days in total?' : 'Repeat every day for how many days?'}
+            {form.weekdays?.length ? t('cal.repeatTotal') : t('cal.repeatDaily')}
           </label>
           <input id="event-repeat" type="number" min="1" max="365" value={form.repeatDays} onChange={set('repeatDays')} placeholder="1" />
         </div>
       </div>
       {form.weekdays?.length > 0 && (
         <p className="hint">
-          Only on {form.weekdays.map((d) => weekdayName(d, getLocale())).join(', ')}. To change the days, use
-          "Change times" on the My Medicines page.
+          {fillLabels(t, t('cal.onlyOn', { days: form.weekdays.map((d) => weekdayName(d, getLocale())).join(', ') }))}
         </p>
       )}
       <div className="form-field">
-        <label htmlFor="event-notes" className="field-label">Notes</label>
+        <label htmlFor="event-notes" className="field-label">{t('cal.notes')}</label>
         <textarea id="event-notes" rows={2} value={form.notes} onChange={set('notes')} />
       </div>
       <div className="button-row">
-        <button type="submit" className="btn btn-primary">Save</button>
-        <button type="button" className="btn btn-ghost" onClick={onCancel}>Cancel</button>
+        <button type="submit" className="btn btn-primary">{t('common.save')}</button>
+        <button type="button" className="btn btn-ghost" onClick={onCancel}>{t('common.cancel')}</button>
       </div>
     </form>
   )

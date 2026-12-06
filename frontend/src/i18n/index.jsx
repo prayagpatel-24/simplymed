@@ -56,6 +56,9 @@ function translate(language, key, vars) {
   return text
 }
 
+/** "[[nav./settings]]" inside a translated text becomes that key's text (a button's label). */
+export const fillLabels = (t, text) => text.replace(/\[\[([^\]]+)\]\]/g, (_, key) => t(key))
+
 const I18n = createContext(null)
 
 export function LanguageProvider({ children }) {
