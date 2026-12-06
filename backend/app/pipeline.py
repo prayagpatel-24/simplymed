@@ -7,7 +7,7 @@ from pydantic import ValidationError
 
 from . import readability
 from .pii import age_label, scrub
-from .prompt import build_system_prompt, build_user_message
+from .prompt import build_system_prompt, build_user_message, language_name
 from .providers import BaseProvider, ProviderError
 from .safety import check_plan
 from .schemas import CarePlan
@@ -45,6 +45,8 @@ async def _try_to_fix(plan, safety, scrubbed, language, system, user, provider):
         "every instruction, every warning or emergency sign, and every appointment from the original. "
         "Do not summarize, merge, or shorten them, and do not add anything that is not in the original."
     )
+    if any(i["kind"] == "language" for i in safety["issues"]):
+        retry += f" Write every text value in {language_name(language)}, not English."
     try:
         second = parse_plan(await provider.complete_json(system, retry))
     except (PlanParseError, ProviderError):
@@ -59,7 +61,7 @@ async def simplify(text: str, language: str, provider: BaseProvider, age: int | 
     scrubbed, removed = scrub(text)
     age_text = age_label(age)
     system = build_system_prompt(language, age_text)
-    user = build_user_message(scrubbed)
+    user = build_user_message(scrubbed, language)
 
     raw = await provider.complete_json(system, user)
     try:

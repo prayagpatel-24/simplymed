@@ -95,17 +95,32 @@ PATIENT AGE: {age}
 """
 
 
+# For other languages the model tended to copy the English wording of the original into
+# some sections (summary, warning signs). So the language is stated first, and again in
+# the request. The English prompt is unchanged, so the experiment results still apply.
+LANGUAGE_FIRST = """WRITE YOUR WHOLE ANSWER IN {language}. Every text value in the JSON (summary, medicines, steps, warning signs, follow-ups, checklist, questions, unclear items) must be in {language}, even though the original is in English. Only "original_text", medicine names, JSON keys and "days_of_week" stay as they are.
+
+"""
+
+
+def language_name(language: str) -> str:
+    return LANGUAGES.get(language, "English")
+
+
 def build_system_prompt(language: str, age: str | None = None) -> str:
-    return SYSTEM_PROMPT.format(
+    prompt = SYSTEM_PROMPT.format(
         age_rules=AGE_RULES.format(age=age) if age else "",
         reading_level=READING_LEVEL,
-        language=LANGUAGES.get(language, "English"),
+        language=language_name(language),
         shape=OUTPUT_SHAPE,
     )
+    if language != "en":
+        prompt = LANGUAGE_FIRST.format(language=language_name(language)) + prompt
+    return prompt
 
 
-def build_user_message(original: str) -> str:
-    return (
-        "Rewrite these clinician-written instructions following all of your rules.\n\n"
-        f"<original>\n{original}\n</original>"
-    )
+def build_user_message(original: str, language: str = "en") -> str:
+    ask = "Rewrite these clinician-written instructions following all of your rules."
+    if language != "en":
+        ask += f" Write every text value in {language_name(language)}."
+    return f"{ask}\n\n<original>\n{original}\n</original>"

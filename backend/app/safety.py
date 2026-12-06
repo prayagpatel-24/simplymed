@@ -7,6 +7,7 @@ It compares the original instructions with the AI's version and flags:
     that disappeared                                        (high)
   * medicine names that are not in the original              (high)
   * numbers or dates that look invented or reformatted       (medium)
+  * sections left in English when another language was asked (high)
 
 It can't prove the meaning is the same. It catches the most dangerous kind of
 mistake: a critical detail being dropped or changed.
@@ -154,6 +155,39 @@ def plan_text(plan: CarePlan) -> str:
     return "\n".join(p for p in parts if p)
 
 
+# Common English words that are not also everyday words in the other app languages
+# (so not "a", "no", "do", "or", "to" or "at", which are Spanish, Portuguese, French,
+# Vietnamese or Tagalog words too). A section where many words are these was not translated.
+ENGLISH_WORDS = frozenset(
+    "the and your you with take when every call times day days mouth before after this that "
+    "should doctor medicine hours each until about have will would are what them they is it of "
+    "in for not if on be from while these help get were was drink more go has been any than".split()
+)
+WORD_RE = re.compile(r"\w+")
+
+
+def english_sections(plan: CarePlan) -> list[str]:
+    """Sections of a non-English plan that are still written in English.
+
+    Medicine names and strengths are left out (they stay as written), and so is original_text."""
+    sections = {
+        "summary": plan.summary,
+        "medicines": [p for m in plan.medications
+                      for p in (m.dose, m.frequency, m.duration, m.purpose, m.missed_dose, *m.special_instructions)],
+        "what to do": [s.text for s in plan.steps],
+        "warning signs": [p for w in plan.warning_signs for p in (w.sign, w.action_text)],
+        "appointments": [p for f in plan.follow_ups for p in (f.what, f.when)],
+        "checklist": plan.checklist,
+        "questions to ask": plan.questions_to_ask,
+    }
+    found = []
+    for label, parts in sections.items():
+        words = WORD_RE.findall(" ".join(p for p in parts if p).lower())
+        if len(words) >= 6 and sum(w in ENGLISH_WORDS for w in words) / len(words) >= 0.15:
+            found.append(label)
+    return found
+
+
 def check_plan(original: str, plan: CarePlan, language: str = "en") -> dict:
     orig = normalize(original)
     simp_raw = plan_text(plan)
@@ -212,12 +246,18 @@ def check_plan(original: str, plan: CarePlan, language: str = "en") -> dict:
         if m.every_day and NOT_DAILY_RE.search(m.original_text):
             add("high", "timing", f'"{m.name}" is not taken every day in the original, but this version treats it as daily.')
 
+    # 9. The care plan must be in the language the patient chose.
+    if language != "en":
+        for section in english_sections(plan):
+            add("high", "language", f'The "{section}" part is still in English.')
+
     checked = ["numbers", "doses", "dates", "medicine names"]
     note = None
     if language == "en":
         checked += ["timing", "warnings"]
     else:
-        note = "For languages other than English, only numbers, dates and medicine names are checked automatically."
+        checked.append("language")
+        note = "For languages other than English, only numbers, dates, medicine names and the language are checked automatically."
 
     return {
         "passed": not any(i["severity"] == "high" for i in issues),

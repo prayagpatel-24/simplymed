@@ -99,6 +99,7 @@ class CarePlan(BaseModel):
     def _nulls_to_empty_lists(cls, data):
         # Models sometimes send null instead of [] for empty sections.
         if isinstance(data, dict):
+            data = dict(data)  # never change the caller's dict
             # The summary is bullet points; older answers sent one string.
             if isinstance(data.get("summary"), str):
                 data["summary"] = [data["summary"]]
