@@ -150,12 +150,6 @@ function Shell() {
           </div>
           {/* Settings and the account circle sit at the bottom, apart from the everyday pages. */}
           <div className="sidebar-bottom">
-            <a className="tab tint-rose" href={href('/settings')} aria-current={route === '/settings' ? 'page' : undefined}>
-              <span className="tab-icon">
-                <Icon name="settings" />
-              </span>
-              <span className="tab-label">{t('nav./settings')}</span>
-            </a>
             <a className="account-link tint-sage" href={href('/account')} aria-current={route === '/account' ? 'page' : undefined}>
               <span className="avatar" aria-hidden="true">
                 {user?.email ? user.email[0].toUpperCase() : <Icon name="user" size={20} />}
@@ -164,6 +158,15 @@ function Shell() {
                 <span className="account-label">{user ? t('nav./account') : t('nav.signIn')}</span>
                 {user && <span className="account-detail account-email">{user.email}</span>}
               </span>
+            </a>
+            {/* A small button beside the account circle, not a full tab. */}
+            <a
+              className="settings-link tint-rose"
+              href={href('/settings')}
+              aria-current={route === '/settings' ? 'page' : undefined}
+            >
+              <Icon name="settings" size={17} />
+              {t('nav./settings')}
             </a>
           </div>
         </aside>

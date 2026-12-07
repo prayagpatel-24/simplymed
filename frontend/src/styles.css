@@ -264,14 +264,18 @@ a {
 
 /* ---------- Bottom of the sidebar: Settings and the account circle ---------- */
 
+/* One row: the account circle (takes the space) and a small Settings button. */
 .sidebar-bottom {
-  display: grid;
-  gap: 0.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
   padding-top: 0.9rem;
   border-top: 1px solid var(--hairline);
 }
 
 .account-link {
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -336,6 +340,35 @@ a {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.settings-link {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.8em;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.settings-link .icon {
+  color: var(--tab-accent);
+}
+
+.settings-link:hover {
+  background: var(--cream);
+}
+
+.settings-link[aria-current='page'] {
+  background: var(--tab-bg);
+  border-color: var(--tab-accent);
 }
 
 .content {
@@ -1767,8 +1800,7 @@ fieldset {
   }
 
   .sidebar-bottom {
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    gap: 0.4rem;
+    max-width: 28rem;
   }
 }
 
