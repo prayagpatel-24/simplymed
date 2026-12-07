@@ -363,7 +363,7 @@ export default {
   ],
   'help.stuck': 'Still stuck?',
   'help.stuckLink': 'Tell us on the Feedback page',
-  'help.stuckRest': 'or ask the helper below.',
+  'help.stuckRest': 'or ask the helper at the top of this page.',
 
   'chat.title': 'Ask the SimplyMed helper',
   'chat.welcome':

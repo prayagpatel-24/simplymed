@@ -329,7 +329,7 @@ export default {
   ],
   'help.stuck': 'Toujours bloqué ?',
   'help.stuckLink': 'Dites-le-nous sur la page Votre avis',
-  'help.stuckRest': 'ou posez votre question à l’assistant ci-dessous.',
+  'help.stuckRest': 'ou posez votre question à l’assistant ci-dessus.',
 
   'chat.title': 'Poser une question à l’assistant SimplyMed',
   'chat.welcome': '- Bonjour ! Je peux vous aider à utiliser SimplyMed.\n- Je peux aussi expliquer les mots de votre plan de soins.\n- Je ne peux pas donner d’avis médical. Pour cela, demandez à votre pharmacien ou à votre médecin.',

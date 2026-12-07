@@ -19,6 +19,9 @@ export default function HelpPage({ carePlan }) {
     <div className="page">
       <PageHeader path="/help" />
 
+      {/* The helper comes first: asking a question is the quickest way to get unstuck. */}
+      <Chat carePlan={carePlan} />
+
       <section aria-labelledby="h-howto">
         <h2 id="h-howto" className="section-title">
           {t('help.howTo')}
@@ -49,8 +52,6 @@ export default function HelpPage({ carePlan }) {
           {t('help.stuck')} <a href={href('/feedback')}>{t('help.stuckLink')}</a> {t('help.stuckRest')}
         </p>
       </section>
-
-      <Chat carePlan={carePlan} />
     </div>
   )
 }

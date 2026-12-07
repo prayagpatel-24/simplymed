@@ -329,7 +329,7 @@ export default {
   ],
   'help.stuck': 'Ainda precisa de ajuda?',
   'help.stuckLink': 'Conte para nós na página Opinião',
-  'help.stuckRest': 'ou pergunte ao assistente abaixo.',
+  'help.stuckRest': 'ou pergunte ao assistente acima.',
 
   'chat.title': 'Pergunte ao assistente do SimplyMed',
   'chat.welcome': '- Olá! Posso ajudar você a usar o SimplyMed.\n- Também posso explicar palavras do seu plano de cuidados.\n- Não posso dar conselhos médicos. Para isso, pergunte ao seu farmacêutico ou médico.',

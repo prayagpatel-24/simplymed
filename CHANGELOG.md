@@ -24,6 +24,7 @@
   Very easy), then "Tell us more" opens with tap-to-choose chips, and "About you" is
   folded away. The Send button stays green and says "Pick a rating first" until a
   rating is chosen. What gets saved is unchanged.
+- The "Ask the SimplyMed helper" chat is now at the top of the Help page.
 - Long page titles (like "Configurações" at the largest text size) wrap on phones
   instead of pushing the page sideways.
 

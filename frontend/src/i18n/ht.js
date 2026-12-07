@@ -329,7 +329,7 @@ export default {
   ],
   'help.stuck': 'Ou toujou bloke?',
   'help.stuckLink': 'Di nou sa sou paj Opinyon an',
-  'help.stuckRest': 'oswa mande asistan ki anba a.',
+  'help.stuckRest': 'oswa mande asistan ki anlè a.',
 
   'chat.title': 'Poze asistan SimplyMed la yon kesyon',
   'chat.welcome': '- Bonjou! Mwen ka ede w sèvi ak SimplyMed.\n- Mwen ka eksplike mo ki nan plan swen ou tou.\n- Mwen pa ka bay konsèy medikal. Pou sa, mande famasyen oswa doktè ou.',

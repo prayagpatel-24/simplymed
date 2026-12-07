@@ -353,7 +353,7 @@ export default {
   ],
   'help.stuck': '¿Todavía necesita ayuda?',
   'help.stuckLink': 'Díganoslo en la página de Opiniones',
-  'help.stuckRest': 'o pregúntele al asistente de abajo.',
+  'help.stuckRest': 'o pregúntele al asistente de arriba.',
 
   'chat.title': 'Pregúntele al asistente de SimplyMed',
   'chat.welcome':

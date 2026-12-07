@@ -321,7 +321,7 @@ export default {
   ],
   'help.stuck': '아직 해결되지 않았나요?',
   'help.stuckLink': '의견 페이지에서 알려 주세요',
-  'help.stuckRest': '또는 아래 도우미에게 물어보세요.',
+  'help.stuckRest': '또는 위의 도우미에게 물어보세요.',
 
   'chat.title': 'SimplyMed 도우미에게 묻기',
   'chat.welcome': '- 안녕하세요! SimplyMed 사용을 도와드릴게요.\n- 돌봄 계획에 있는 단어도 설명해 드릴 수 있어요.\n- 의학적 조언은 드릴 수 없어요. 그런 질문은 약사나 의사에게 물어보세요.',

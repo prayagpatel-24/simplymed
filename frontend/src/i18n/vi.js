@@ -329,7 +329,7 @@ export default {
   ],
   'help.stuck': 'Vẫn chưa được?',
   'help.stuckLink': 'Hãy cho chúng tôi biết ở trang Góp ý',
-  'help.stuckRest': 'hoặc hỏi trợ lý bên dưới.',
+  'help.stuckRest': 'hoặc hỏi trợ lý ở phía trên.',
 
   'chat.title': 'Hỏi trợ lý SimplyMed',
   'chat.welcome': '- Xin chào! Tôi có thể giúp bạn dùng SimplyMed.\n- Tôi cũng có thể giải thích các từ trong kế hoạch chăm sóc của bạn.\n- Tôi không thể đưa ra lời khuyên y tế. Hãy hỏi dược sĩ hoặc bác sĩ của bạn.',

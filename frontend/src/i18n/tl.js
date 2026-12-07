@@ -329,7 +329,7 @@ export default {
   ],
   'help.stuck': 'Hindi pa rin maayos?',
   'help.stuckLink': 'Sabihin sa amin sa pahina ng Puna',
-  'help.stuckRest': 'o magtanong sa helper sa ibaba.',
+  'help.stuckRest': 'o magtanong sa helper sa itaas.',
 
   'chat.title': 'Magtanong sa SimplyMed helper',
   'chat.welcome': '- Kumusta! Matutulungan kitang gamitin ang SimplyMed.\n- Kaya ko ring ipaliwanag ang mga salita sa iyong care plan.\n- Hindi ako makapagbibigay ng payong medikal. Para doon, tanungin ang iyong parmasyutiko o doktor.',

@@ -321,7 +321,7 @@ export default {
   ],
   'help.stuck': '还是不行？',
   'help.stuckLink': '在意见反馈页告诉我们',
-  'help.stuckRest': '，或者问下面的助手。',
+  'help.stuckRest': '，或者问上面的助手。',
 
   'chat.title': '问问 SimplyMed 助手',
   'chat.welcome': '- 您好！我可以帮您使用 SimplyMed。\n- 我也可以解释您护理计划里的词语。\n- 我不能给医疗建议。这类问题请问您的药剂师或医生。',
