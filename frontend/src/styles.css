@@ -770,8 +770,7 @@ fieldset {
 }
 
 .radio input,
-.checkbox input,
-.choice input {
+.checkbox input {
   width: 1.4rem;
   height: 1.4rem;
   margin: 0.15rem 0 0;
@@ -779,35 +778,190 @@ fieldset {
   accent-color: var(--green-700);
 }
 
-.choice-group {
-  margin-bottom: 1.25rem;
+/* ---------- Feedback: one question first, the rest opens after a rating ---------- */
+
+.feedback {
+  max-width: 42rem;
 }
 
-.choice-row {
+.feedback-form {
+  padding: 1.75rem;
+  container: feedback / inline-size;
+}
+
+.chip-group {
+  border: 0;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  min-width: 0;
+}
+
+.feedback-question {
+  padding: 0;
+  margin-bottom: 0.9rem;
+  font-weight: 700;
+  font-size: 1.2em;
+  color: var(--green-800);
+}
+
+/* Five faces with words, the same look as the Text size buttons. All five on one row when
+   they fit; on a narrow screen (or with big text) they become a list, one per line. */
+.rate-chips {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.rate-chip,
+.chip-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--green-800);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.rate-chip {
+  flex-direction: column;
+  gap: 0.4rem;
+  min-height: 5.4rem;
+  padding: 0.7rem 0.4rem;
+}
+
+.rate-chip .icon {
+  flex-shrink: 0;
+  color: var(--butter-accent);
+}
+
+@container feedback (max-width: 31em) {
+  .rate-chips {
+    grid-template-columns: 1fr;
+  }
+
+  .rate-chip {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.8rem;
+    min-height: 3rem;
+    padding: 0.45rem 1rem;
+    text-align: start;
+  }
+}
+
+.chips {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.choice {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 3rem;
-  padding: 0.4rem 0.9rem;
-  border: 1px solid #cfc6b4;
-  border-radius: var(--radius-sm);
-  background: var(--white);
-  cursor: pointer;
+.chip-option {
+  min-height: 2.75rem;
+  padding: 0.35rem 1rem;
 }
 
-.choice:hover {
+.rate-chip:hover,
+.chip-option:hover {
   background: var(--green-100);
 }
 
-.choice:has(input:checked) {
+.rate-chip:has(input:checked),
+.chip-option:has(input:checked) {
+  background: var(--green-700);
   border-color: var(--green-700);
-  background: var(--green-100);
+  color: var(--white);
+}
+
+.rate-chip:has(input:checked) .icon {
+  color: var(--white);
+}
+
+/* The radio button itself is hidden, so its focus ring goes on the chip. */
+.rate-chip:has(input:focus-visible),
+.chip-option:has(input:focus-visible) {
+  outline: 3px solid var(--gold-500);
+  outline-offset: 3px;
+}
+
+html.pref-contrast .rate-chip:has(input:focus-visible),
+html.pref-contrast .chip-option:has(input:focus-visible) {
+  outline-color: #000;
+}
+
+.feedback-more {
+  padding-top: 1.4rem;
+  margin-bottom: 1.4rem;
+  border-top: 1px solid var(--hairline);
+  animation: ready-in 0.3s ease-out both;
+}
+
+.feedback-more-title {
+  font-size: 1.1em;
+  margin-bottom: 1rem;
+}
+
+.feedback-more textarea {
+  width: 100%;
+}
+
+.fold {
+  border-top: 1px solid var(--hairline);
+}
+
+.fold summary {
+  cursor: pointer;
+  padding: 0.75rem 0;
+  min-height: 2.75rem;
+  font-weight: 700;
+  color: var(--green-700);
+}
+
+.fold-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0 1.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.fold-body select {
+  width: 100%;
+}
+
+.feedback-send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.feedback-pick {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.feedback-pick.needed {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.feedback-thanks {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--ok-bg);
+  box-shadow: none;
+}
+
+.feedback-thanks h2 {
+  color: var(--ok);
+  margin-bottom: 0.3rem;
 }
 
 .confirm {
@@ -2264,8 +2418,21 @@ html.pref-big .text-size-buttons {
   gap: 0.9rem;
 }
 
-html.pref-big .checkbox input,
-html.pref-big .choice input {
+html.pref-big .rate-chip {
+  min-height: 6rem;
+}
+
+@container feedback (max-width: 31em) {
+  html.pref-big .rate-chip {
+    min-height: 3.6rem;
+  }
+}
+
+html.pref-big .chip-option {
+  min-height: 3.4rem;
+}
+
+html.pref-big .checkbox input {
   width: 1.8rem;
   height: 1.8rem;
 }

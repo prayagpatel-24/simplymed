@@ -20,6 +20,10 @@
   care plan, using only the device's own voices), High contrast, More space between
   words, Bigger buttons, Underline links and Less movement. Plus 12- or 24-hour time.
   These choices are remembered on the device; the Privacy page says so.
+- Feedback page redone to match: one question first (five faces from Very hard to
+  Very easy), then "Tell us more" opens with tap-to-choose chips, and "About you" is
+  folded away. The Send button stays green and says "Pick a rating first" until a
+  rating is chosen. What gets saved is unchanged.
 - Long page titles (like "Configurações" at the largest text size) wrap on phones
   instead of pushing the page sideways.
 

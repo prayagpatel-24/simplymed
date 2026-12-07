@@ -23,7 +23,7 @@ APP_GUIDE = """SimplyMed pages:
 - Settings (button at the bottom of the side menu; it opens in a pop-up over the page, closed with the "Close" button): text size (Normal, Large, Extra large, Largest), language (the only place to change it; the app and new care plans use it), Time (12-hour like 8:00 PM or 24-hour like 20:00), "Easier to use" switches: "Read aloud" (adds a "Read aloud" button to each part of the care plan; it needs a reading voice for that language on the device), "High contrast", "More space between words", "Bigger buttons", "Underline links", "Less movement". Then "Delete my medicines and calendar".
 - Privacy page (link at the bottom of every page): personal details are removed first, the text goes to the AI company Groq, which may not train on it and does not keep it, and the SimplyMed server keeps nothing. Only what the user chooses to save is stored, and only they can see it. No ads or trackers.
 - Terms of use page (link at the bottom of every page): SimplyMed is not medical advice, always follow the original instructions, call 911 in an emergency.
-- Feedback: rate the app and leave comments.
+- Feedback: tap one of five faces (Very hard to Very easy) for how easy SimplyMed was, then "Send feedback". After a rating, "Tell us more (optional)" opens: Did it make sense, which part, comments, and a folded "About you (optional)" with role and age group.
 - Errors: "server did not answer" means wait a minute and try again. "AI service is busy" means try again in a minute."""
 
 CHAT_SYSTEM = f"""You are the SimplyMed helper on the Help page of SimplyMed, a free tool that rewrites medical instructions into plain language.
