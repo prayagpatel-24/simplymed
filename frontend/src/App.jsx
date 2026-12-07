@@ -14,17 +14,20 @@ import { simplify } from './api.js'
 import { AuthProvider, useAuth } from './auth.jsx'
 import { LanguageProvider, languageLabel, useI18n } from './i18n/index.jsx'
 import { CareStoreProvider, useCareStore } from './store.jsx'
+import { PrefsProvider } from './prefs.jsx'
 import { ROUTES, href, useRoute } from './useRoute.js'
 import { usePersistentState, useSessionState } from './usePersistentState.js'
 
 export default function App() {
   return (
     <LanguageProvider>
+      <PrefsProvider>
       <AuthProvider>
         <CareStoreProvider>
           <Shell />
         </CareStoreProvider>
       </AuthProvider>
+      </PrefsProvider>
     </LanguageProvider>
   )
 }

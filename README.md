@@ -63,7 +63,7 @@ safety check cannot verify them.
 - **Help**: step-by-step guides, fixes for common errors, and the **SimplyMed helper** chatbot
   (explains the app and words in your care plan; never gives medical advice).
 - **Feedback**: ease-of-use rating, "did it make sense?", comments. Saved to Supabase.
-- **Settings** (small button beside the account circle at the bottom of the side menu, or at the top beside the logo on phones; opens in a pop-up over the page): text size (enlarges the words, not the layout), language (the only place to change it), delete saved data.
+- **Settings** (small button beside the account circle at the bottom of the side menu, or at the top beside the logo on phones; opens in a pop-up over the page): text size (enlarges the words, not the layout), language (the only place to change it) and 12- or 24-hour time, "Easier to use" switches (Read aloud, High contrast, More space between words, Bigger buttons, Underline links, Less movement), delete saved data. The display choices are kept on the device (`frontend/src/prefs.jsx`); Read aloud uses only voices built into the device (`frontend/src/speech.js`), so nothing is sent anywhere.
 - **Account** (the circle at the bottom of the side menu): sign up (ages 13 and up), sign in, reset password, delete your account, or
   continue without an account.
 - **Privacy** and **Terms** (linked from the footer): what is sent where, and the rules of use.

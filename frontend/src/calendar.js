@@ -3,6 +3,7 @@
 
 import { toLocalDate } from './ics.js'
 import { getLocale } from './i18n/index.jsx'
+import { getHour12 } from './prefs.jsx'
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -57,7 +58,13 @@ export function dayHeading(key) {
 
 export function formatTime(time) {
   if (!time) return 'Any time'
-  return toLocalDate('2000-01-01', time).toLocaleTimeString(getLocale(), { hour: 'numeric', minute: '2-digit' })
+  // 12- or 24-hour time as chosen in Settings; by default, what is usual for the language.
+  const hour12 = getHour12()
+  return toLocalDate('2000-01-01', time).toLocaleTimeString(getLocale(), {
+    hour: 'numeric',
+    minute: '2-digit',
+    ...(hour12 === null ? {} : { hour12 }),
+  })
 }
 
 export function startOfMonth(key) {

@@ -16,6 +16,10 @@
   logo, and on short laptop screens only the list of pages scrolls.
 - Language is chosen only in Settings. The menus in the sidebar and on the Simplify
   page are gone; care plans are written in the language chosen there.
+- New "Easier to use" switches in Settings: Read aloud (a button on each part of the
+  care plan, using only the device's own voices), High contrast, More space between
+  words, Bigger buttons, Underline links and Less movement. Plus 12- or 24-hour time.
+  These choices are remembered on the device; the Privacy page says so.
 - Long page titles (like "Configurações" at the largest text size) wrap on phones
   instead of pushing the page sideways.
 

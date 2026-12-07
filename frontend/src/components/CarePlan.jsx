@@ -9,6 +9,7 @@ import Readability from './Readability.jsx'
 const showResearch = new URLSearchParams(window.location.search).get('research') === '1'
 import ReminderBuilder from './ReminderBuilder.jsx'
 import SafetyBanner from './SafetyBanner.jsx'
+import SpeakButton from './SpeakButton.jsx'
 import { useI18n } from '../i18n/index.jsx'
 
 const EMERGENCY = new Set(['call_911', 'go_to_er'])
@@ -45,7 +46,7 @@ export default function CarePlan({ result, justFinished, onDismissFinished, onSt
           <button
             type="button"
             className="btn btn-ghost btn-small"
-            onClick={() => document.getElementById('h-email')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => document.getElementById('h-email')?.scrollIntoView({ behavior: calmScroll() })}
           >
             {t('email.title')}
           </button>
@@ -76,6 +77,7 @@ export default function CarePlan({ result, justFinished, onDismissFinished, onSt
 
       {emergency.length > 0 && (
         <section className="card urgent" aria-labelledby="h-emergency">
+          <SpeakButton />
           <h2 id="h-emergency">
             <Icon name="alert" size={26} />
             {t('plan.emergency')}
@@ -86,12 +88,14 @@ export default function CarePlan({ result, justFinished, onDismissFinished, onSt
 
       {callDoctor.length > 0 && (
         <section className="card caution" aria-labelledby="h-call">
+          <SpeakButton />
           <h2 id="h-call">{t('plan.callDoctor')}</h2>
           <WarningList items={callDoctor} />
         </section>
       )}
 
       <section className="card" aria-labelledby="h-summary">
+        <SpeakButton />
         <h2 id="h-summary">{t('plan.summary')}</h2>
         <ul className="summary">
           {(Array.isArray(plan.summary) ? plan.summary : [plan.summary]).map((point, i) => (
@@ -102,6 +106,7 @@ export default function CarePlan({ result, justFinished, onDismissFinished, onSt
 
       {plan.medications.length > 0 && (
         <section aria-labelledby="h-meds">
+          <SpeakButton />
           <h2 id="h-meds" className="section-title">
             {t('plan.meds')}
           </h2>
@@ -115,6 +120,7 @@ export default function CarePlan({ result, justFinished, onDismissFinished, onSt
 
       {plan.steps.length > 0 && (
         <section className="card" aria-labelledby="h-steps">
+          <SpeakButton />
           <h2 id="h-steps">{t('plan.steps')}</h2>
           <ol className="steps">
             {plan.steps.map((s, i) => (
@@ -129,6 +135,7 @@ export default function CarePlan({ result, justFinished, onDismissFinished, onSt
 
       {plan.follow_ups.length > 0 && (
         <section className="card" aria-labelledby="h-follow">
+          <SpeakButton />
           <h2 id="h-follow">{t('plan.followUps')}</h2>
           <ul className="plain-list">
             {plan.follow_ups.map((f, i) => (
@@ -149,6 +156,7 @@ export default function CarePlan({ result, justFinished, onDismissFinished, onSt
 
       {plan.questions_to_ask.length > 0 && (
         <section className="card" aria-labelledby="h-questions">
+          <SpeakButton />
           <h2 id="h-questions">{t('plan.questions')}</h2>
           <ul className="plain-list questions">
             {plan.questions_to_ask.map((q, i) => (
@@ -160,6 +168,7 @@ export default function CarePlan({ result, justFinished, onDismissFinished, onSt
 
       {plan.unclear_items.length > 0 && (
         <section className="card caution" aria-labelledby="h-unclear">
+          <SpeakButton />
           <h2 id="h-unclear">{t('plan.unclear')}</h2>
           <p>{t('plan.unclearIntro')}</p>
           <ul className="plain-list">
@@ -201,4 +210,12 @@ function WarningList({ items }) {
       ))}
     </ul>
   )
+}
+
+// No smooth scrolling when "Less movement" is on, or the computer asks for less motion.
+function calmScroll() {
+  const less =
+    document.documentElement.classList.contains('pref-motion') ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  return less ? 'auto' : 'smooth'
 }

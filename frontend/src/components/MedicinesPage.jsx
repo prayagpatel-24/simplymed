@@ -10,6 +10,7 @@ import {
 } from '../schedule.js'
 import { emptyMedicine, useCareStore } from '../store.jsx'
 import { href } from '../useRoute.js'
+import { usePrefs } from '../prefs.jsx'
 
 const TEXT_FIELDS = [
   ['name', 'form.name'],
@@ -31,6 +32,7 @@ const COLUMNS = [
 
 export default function MedicinesPage() {
   const { t } = useI18n()
+  usePrefs() // Times redraw when 12- or 24-hour time changes in Settings.
   const { medicines, events, loading, addMedicine, updateMedicine, removeMedicine, setMedicineSchedule } = useCareStore()
   const [editingId, setEditingId] = useState(null)
   const [schedulingId, setSchedulingId] = useState(null)

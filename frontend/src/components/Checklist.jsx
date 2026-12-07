@@ -1,5 +1,6 @@
 import { useI18n } from '../i18n/index.jsx'
 import { usePersistentState } from '../usePersistentState.js'
+import SpeakButton from './SpeakButton.jsx'
 
 // Ticks are remembered on this device only, keyed by the checklist's contents.
 function keyFor(items) {
@@ -16,6 +17,7 @@ export default function Checklist({ items }) {
 
   return (
     <section className="card" aria-labelledby="h-checklist">
+      <SpeakButton />
       <h2 id="h-checklist">{t('checklist.title')}</h2>
       <div className="progress" aria-hidden="true">
         <div className="progress-bar" style={{ width: `${(count / items.length) * 100}%` }} />

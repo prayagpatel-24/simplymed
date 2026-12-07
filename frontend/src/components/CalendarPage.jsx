@@ -9,6 +9,7 @@ import { firstMatchingDate, weekdayName } from '../schedule.js'
 import { useCareStore } from '../store.jsx'
 import { href } from '../useRoute.js'
 import { usePersistentState } from '../usePersistentState.js'
+import { usePrefs } from '../prefs.jsx'
 import PageHeader from './PageHeader.jsx'
 
 const blankEvent = (date) => ({ kind: 'other', title: '', date, time: '', repeatDays: '', notes: '', medicineId: null })
@@ -17,6 +18,7 @@ const longDate = (key, options) => toLocalDate(key).toLocaleDateString(getLocale
 
 export default function CalendarPage() {
   const { t } = useI18n()
+  usePrefs() // Times redraw when 12- or 24-hour time changes in Settings.
   const countLabel = (n) => (n === 0 ? t('cal.count0') : n === 1 ? t('cal.count1') : t('cal.countN', { n }))
   // Saved reminders are called "Take <medicine>" (in the language used when they were saved).
   // The month grid is small, so it shows just the medicine name.
