@@ -105,8 +105,6 @@ export default {
   'input.age': 'Age of the person taking the medicine (optional)',
   'input.ageHint': 'Only the age, never a birthday. It helps us word things for a child or an adult and suggest questions to ask.',
   'input.ageInvalid': 'Please enter an age from 0 to 120, or leave it empty.',
-  'input.language': 'Language',
-  'input.languageHint': 'The app and your care plan use this language.',
   'input.confirm': 'I understand that SimplyMed only rewords my instructions. It is not medical advice.',
   'input.submit': 'Make it simpler',
   'input.working': 'Working on it... this can take up to 30 seconds',

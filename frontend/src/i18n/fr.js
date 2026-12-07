@@ -58,8 +58,6 @@ export default {
   'input.age': 'Âge de la personne qui prend le médicament (facultatif)',
   'input.ageHint': 'Seulement l’âge, jamais la date de naissance. Cela nous aide à écrire pour un enfant ou un adulte et à proposer des questions.',
   'input.ageInvalid': 'Entrez un âge de 0 à 120, ou laissez vide.',
-  'input.language': 'Langue',
-  'input.languageHint': 'L’application et votre plan de soins utilisent cette langue.',
   'input.submit': 'Rendre plus simple',
   'input.working': 'En cours... cela peut prendre jusqu’à 30 secondes',
 

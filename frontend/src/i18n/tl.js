@@ -58,8 +58,6 @@ export default {
   'input.age': 'Edad ng taong iinom ng gamot (opsyonal)',
   'input.ageHint': 'Edad lang, hindi kailanman ang kaarawan. Tinutulungan kami nito na sumulat para sa bata o matanda at magmungkahi ng mga tanong.',
   'input.ageInvalid': 'Maglagay ng edad mula 0 hanggang 120, o iwanang blangko.',
-  'input.language': 'Wika',
-  'input.languageHint': 'Ang app at ang care plan mo ay gagamit ng wikang ito.',
   'input.submit': 'Gawing mas simple',
   'input.working': 'Ginagawa na... puwedeng umabot ng 30 segundo',
 

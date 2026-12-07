@@ -58,8 +58,6 @@ export default {
   'input.age': 'Idade de quem vai tomar o remédio (opcional)',
   'input.ageHint': 'Só a idade, nunca a data de nascimento. Isso nos ajuda a escrever para uma criança ou um adulto e sugerir perguntas.',
   'input.ageInvalid': 'Digite uma idade de 0 a 120, ou deixe em branco.',
-  'input.language': 'Idioma',
-  'input.languageHint': 'O aplicativo e seu plano de cuidado usam este idioma.',
   'input.submit': 'Deixar mais simples',
   'input.working': 'Trabalhando... pode levar até 30 segundos',
 

@@ -58,8 +58,6 @@ export default {
   'input.age': 'Tuổi của người dùng thuốc (không bắt buộc)',
   'input.ageHint': 'Chỉ tuổi, không bao giờ là ngày sinh. Giúp chúng tôi viết cho trẻ em hoặc người lớn và gợi ý câu hỏi.',
   'input.ageInvalid': 'Xin nhập tuổi từ 0 đến 120, hoặc để trống.',
-  'input.language': 'Ngôn ngữ',
-  'input.languageHint': 'Ứng dụng và kế hoạch chăm sóc dùng ngôn ngữ này.',
   'input.submit': 'Làm cho dễ hiểu hơn',
   'input.working': 'Đang xử lý... có thể mất đến 30 giây',
 

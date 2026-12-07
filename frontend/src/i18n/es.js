@@ -78,8 +78,6 @@ export default {
   'input.age': 'Edad de la persona que toma la medicina (opcional)',
   'input.ageHint': 'Solo la edad, nunca la fecha de nacimiento. Nos ayuda a escribir para un niño o un adulto y a sugerir preguntas.',
   'input.ageInvalid': 'Escriba una edad de 0 a 120, o déjelo vacío.',
-  'input.language': 'Idioma',
-  'input.languageHint': 'La aplicación y su plan de cuidado usan este idioma.',
   'input.submit': 'Hacerlo más fácil',
   'input.working': 'Trabajando... puede tardar hasta 30 segundos',
 

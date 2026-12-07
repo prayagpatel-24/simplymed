@@ -14,6 +14,8 @@
   Old `#/settings` links open the pop-up.
 - The account circle and Settings are always on screen: on phones they sit beside the
   logo, and on short laptop screens only the list of pages scrolls.
+- Language is chosen only in Settings. The menus in the sidebar and on the Simplify
+  page are gone; care plans are written in the language chosen there.
 - Long page titles (like "Configurações" at the largest text size) wrap on phones
   instead of pushing the page sideways.
 

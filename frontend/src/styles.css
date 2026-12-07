@@ -183,8 +183,8 @@ a {
   gap: 1rem;
 }
 
-/* The tab list takes the free space and scrolls by itself if it must, so the language
-   menu, the account button and Settings are always on screen. */
+/* The tab list takes the free space and scrolls by itself if it must, so the account
+   button and Settings are always on screen. */
 .sidebar-nav {
   flex: 1 1 auto;
   min-height: 7rem;
@@ -1653,11 +1653,6 @@ fieldset {
 
 /* ---------- Language menu, "ready" message, email, reminder times ---------- */
 
-.sidebar-language {
-  padding: 0 0.5rem;
-}
-
-.sidebar-language select,
 .language-select select {
   width: 100%;
 }
@@ -1837,12 +1832,6 @@ fieldset {
     flex: 1 1 100%;
     min-height: 0;
     overflow: visible;
-  }
-
-  .sidebar-language {
-    order: 3;
-    flex: 1 1 100%;
-    padding: 0;
   }
 
   .tabs {

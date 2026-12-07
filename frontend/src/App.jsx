@@ -12,7 +12,7 @@ import { PrivacyPage, TermsPage } from './components/PolicyPages.jsx'
 import Icon from './components/Icon.jsx'
 import { simplify } from './api.js'
 import { AuthProvider, useAuth } from './auth.jsx'
-import { LanguageProvider, LanguageSelect, languageLabel, useI18n } from './i18n/index.jsx'
+import { LanguageProvider, languageLabel, useI18n } from './i18n/index.jsx'
 import { CareStoreProvider, useCareStore } from './store.jsx'
 import { ROUTES, href, useRoute } from './useRoute.js'
 import { usePersistentState, useSessionState } from './usePersistentState.js'
@@ -154,9 +154,6 @@ function Shell() {
               ))}
             </ul>
           </nav>
-          <div className="sidebar-language">
-            <LanguageSelect id="sidebar-language" />
-          </div>
           {/* The account button and Settings: at the bottom on wide screens, beside the logo on phones. */}
           <div className="sidebar-bottom">
             <a className="account-link tint-sage" href={href('/account')} aria-current={route === '/account' ? 'page' : undefined}>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { simplify } from '../api.js'
-import { LanguageSelect, useI18n } from '../i18n/index.jsx'
+import { useI18n } from '../i18n/index.jsx'
 import { SAMPLES, SAMPLE_GROUPS } from '../samples.js'
 import { useCareStore } from '../store.jsx'
 import { href } from '../useRoute.js'
@@ -117,8 +117,6 @@ export default function InputView({ onResult }) {
               {ageValid ? t('input.ageHint') : t('input.ageInvalid')}
             </p>
           </div>
-
-          <LanguageSelect id="language" label={t('input.language')} hint={t('input.languageHint')} />
         </div>
 
         <label className="checkbox confirm">

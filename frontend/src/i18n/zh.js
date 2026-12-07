@@ -58,8 +58,6 @@ export default {
   'input.age': '用药人的年龄（可不填）',
   'input.ageHint': '只要年龄，不要生日。它帮助我们为儿童或成人措辞，并建议可以问的问题。',
   'input.ageInvalid': '请输入 0 到 120 之间的年龄，或留空。',
-  'input.language': '语言',
-  'input.languageHint': '应用和您的护理计划都使用这种语言。',
   'input.submit': '变简单',
   'input.working': '正在处理……最多需要 30 秒',
 

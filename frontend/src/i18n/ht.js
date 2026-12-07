@@ -58,8 +58,6 @@ export default {
   'input.age': 'Laj moun k ap pran medikaman an (si ou vle)',
   'input.ageHint': 'Sèlman laj la, jamè dat nesans. Sa ede nou ekri pou yon timoun oswa yon granmoun epi sijere kesyon.',
   'input.ageInvalid': 'Tanpri mete yon laj ant 0 ak 120, oswa kite l vid.',
-  'input.language': 'Lang',
-  'input.languageHint': 'Aplikasyon an ak plan swen ou ap nan lang sa a.',
   'input.submit': 'Fè l pi senp',
   'input.working': 'N ap travay... sa ka pran jiska 30 segonn',
 

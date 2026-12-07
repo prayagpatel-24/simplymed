@@ -58,8 +58,6 @@ export default {
   'input.age': '약을 먹는 사람의 나이 (선택)',
   'input.ageHint': '나이만 적고 생일은 적지 마세요. 어린이용 또는 성인용으로 쓰고 물어볼 질문을 제안하는 데 도움이 됩니다.',
   'input.ageInvalid': '0에서 120 사이의 나이를 입력하거나 비워 두세요.',
-  'input.language': '언어',
-  'input.languageHint': '앱과 돌봄 계획이 이 언어를 사용합니다.',
   'input.submit': '쉽게 바꾸기',
   'input.working': '작업 중... 최대 30초 걸릴 수 있습니다',
 
