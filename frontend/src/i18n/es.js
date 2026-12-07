@@ -357,7 +357,7 @@ export default {
 
   'chat.title': 'Pregúntele al asistente de SimplyMed',
   'chat.welcome':
-    '- ¡Hola! Puedo ayudarle a usar SimplyMed.\n- También puedo explicar palabras de su plan de cuidado.\n- No puedo dar consejos médicos. Para eso, pregúntele a su farmacéutico o médico.',
+    '¡Hola! Puedo ayudarle a usar SimplyMed. También puedo explicar palabras de su plan de cuidado. No puedo dar consejos médicos. Para eso, pregúntele a su farmacéutico o médico.',
   'chat.noticeStrong': 'Esto no es un consejo médico.',
   'chat.notice':
     'El asistente explica cómo funciona SimplyMed y qué significan las palabras. Si tiene preguntas sobre su salud o sus medicinas, pregúntele a su farmacéutico o médico. En una emergencia, llame al 911.',

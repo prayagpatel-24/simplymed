@@ -1658,12 +1658,28 @@ html.pref-contrast .chip-option:has(input:focus-visible) {
 }
 
 .bubble p,
-.bubble ul {
+.bubble ul,
+.bubble ol {
   margin: 0;
 }
 
-.bubble ul {
-  padding-left: 1.2rem;
+/* A short space between a sentence and the steps or list that follow it. */
+.bubble p + p,
+.bubble p + ul,
+.bubble p + ol,
+.bubble ul + p,
+.bubble ol + p {
+  margin-top: 0.5rem;
+}
+
+.bubble ul,
+.bubble ol {
+  padding-inline-start: 1.4rem;
+}
+
+/* Numbered steps get a little room between them so each one is easy to find. */
+.bubble ol li + li {
+  margin-top: 0.3rem;
 }
 
 .bubble-who {

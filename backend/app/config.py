@@ -16,6 +16,9 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b").strip()
+# The Help page helper only explains the site and the care plan, so a smaller, faster and
+# cheaper model is enough. Care plans keep GROQ_MODEL, where accuracy matters most.
+GROQ_CHAT_MODEL = os.getenv("GROQ_CHAT_MODEL", "openai/gpt-oss-20b").strip()
 
 # Gemini's free tier lets Google review what is sent, so it is for local research runs only.
 # Real patient text must go to Groq (contractually no training, Zero Data Retention turned on).

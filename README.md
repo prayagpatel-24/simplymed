@@ -107,8 +107,9 @@ discharge" example shows a hand-written answer. Without Supabase values it runs 
 4. Restart the backend.
 
 Model names change often. If you get a "model not found" error, check Groq's model list and
-update `GROQ_MODEL` (default `openai/gpt-oss-120b`). People see a plain "SimplyMed is busy"
-message; the details are in the server log.
+update `GROQ_MODEL` (default `openai/gpt-oss-120b`, used for care plans) or `GROQ_CHAT_MODEL`
+(default `openai/gpt-oss-20b`, a smaller and cheaper model for the Help page helper). People see
+a plain "SimplyMed is busy" message; the details are in the server log.
 
 Other settings in `backend/.env`:
 
@@ -160,7 +161,7 @@ separate server. The AI key stays in Vercel's settings, never in the website or 
 1. Sign in at https://vercel.com with GitHub and **Add New -> Project**, then import this repo.
    Leave the settings as they are; `vercel.json` sets the build and the `/api` function.
 2. Before deploying, open **Environment Variables** and add:
-   - `AI_PROVIDER` = `groq`, `GROQ_API_KEY`, and optionally `GROQ_MODEL`
+   - `AI_PROVIDER` = `groq`, `GROQ_API_KEY`, and optionally `GROQ_MODEL` and `GROQ_CHAT_MODEL`
    - `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`
    - Do not set `ALLOW_FREE_GEMINI` or `SHOW_API_DOCS` here.
 3. **Deploy.** Every push to `main` redeploys. Check `https://<your-app>.vercel.app/api/health`.

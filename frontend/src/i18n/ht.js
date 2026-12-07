@@ -332,7 +332,7 @@ export default {
   'help.stuckRest': 'oswa mande asistan ki anlè a.',
 
   'chat.title': 'Poze asistan SimplyMed la yon kesyon',
-  'chat.welcome': '- Bonjou! Mwen ka ede w sèvi ak SimplyMed.\n- Mwen ka eksplike mo ki nan plan swen ou tou.\n- Mwen pa ka bay konsèy medikal. Pou sa, mande famasyen oswa doktè ou.',
+  'chat.welcome': 'Bonjou! Mwen ka ede w sèvi ak SimplyMed. Mwen ka eksplike mo ki nan plan swen ou tou. Mwen pa ka bay konsèy medikal. Pou sa, mande famasyen oswa doktè ou.',
   'chat.noticeStrong': 'Se pa yon konsèy medikal.',
   'chat.notice': 'Asistan an eksplike kijan SimplyMed mache ak sa mo yo vle di. Pou kesyon sou sante ou oswa medikaman ou, mande famasyen oswa doktè ou. Si se yon ijans, rele 911.',
   'chat.log': 'Konvèsasyon',

@@ -324,7 +324,7 @@ export default {
   'help.stuckRest': '，或者问上面的助手。',
 
   'chat.title': '问问 SimplyMed 助手',
-  'chat.welcome': '- 您好！我可以帮您使用 SimplyMed。\n- 我也可以解释您护理计划里的词语。\n- 我不能给医疗建议。这类问题请问您的药剂师或医生。',
+  'chat.welcome': '您好！我可以帮您使用 SimplyMed。我也可以解释您护理计划里的词语。我不能给医疗建议。这类问题请问您的药剂师或医生。',
   'chat.noticeStrong': '这不是医疗建议。',
   'chat.notice': '助手会解释 SimplyMed 怎么用，以及词语是什么意思。关于健康或药物的问题，请问您的药剂师或医生。紧急情况请拨打 911。',
   'chat.log': '对话',

@@ -30,6 +30,9 @@ Hosted on Vercel (`vercel.json`, `api/index.py`); accounts and saved data in Sup
   what happens to data. If you change where data goes, what is stored, or the AI provider or its
   settings, update those pages in the same change. Don't add third-party scripts, fonts or
   requests: the Content Security Policy in `vercel.json` blocks them.
+- The Help page helper knows the site from `APP_GUIDE` in `backend/app/chat.py`. When a page,
+  button or label changes, update it there too. It writes plain text: numbered steps for how-tos,
+  "- " lists only for 3+ separate items, no markdown (`tidy()` removes any that slips through).
 - Error messages people see are plain words. Technical details go to the server log only.
 - People under 13 must not create accounts (Terms page). "Delete my account"
   (`delete_my_account()` in `supabase/schema.sql`) must keep removing everything they saved.

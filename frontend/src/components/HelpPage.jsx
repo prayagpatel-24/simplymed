@@ -5,11 +5,44 @@ import { askHelper } from '../api.js'
 import { fillLabels, useI18n } from '../i18n/index.jsx'
 import { href } from '../useRoute.js'
 
-// "- one\n- two" -> ["one", "two"]. Anything else stays one paragraph.
-function bullets(text) {
-  const lines = text.split('\n').map((l) => l.trim()).filter(Boolean)
-  const items = lines.filter((l) => /^[-*•]\s+/.test(l)).map((l) => l.replace(/^[-*•]\s+/, ''))
-  return items.length === lines.length ? items : null
+const NUMBERED = /^\d+[.)]\s+/
+const BULLET = /^[-*•]\s+/
+
+// A helper reply -> paragraphs, numbered steps and short lists, in order.
+// "1. Tap..." lines become a numbered list, "- ..." lines a bulleted one, anything else a
+// paragraph. Leftover markdown (**bold**, `code`, # headings) is removed.
+function blocks(text) {
+  const clean = (line) => line.replace(/^#{1,6}\s*/, '').replace(/\*\*|__|`/g, '').trim()
+  const out = []
+  for (const raw of text.split('\n')) {
+    const line = raw.trim()
+    if (!line) {
+      out.push(null) // a blank line ends a paragraph
+      continue
+    }
+    const type = NUMBERED.test(line) ? 'ol' : BULLET.test(line) ? 'ul' : 'p'
+    const content = clean(line.replace(type === 'ol' ? NUMBERED : type === 'ul' ? BULLET : /^/, ''))
+    const last = out[out.length - 1]
+    if (last && last.type === type) last.items.push(content)
+    else out.push({ type, items: [content] })
+  }
+  return out
+    .filter(Boolean)
+    .flatMap((b) => (b.type === 'p' ? [{ type: 'p', items: [b.items.join(' ')] }] : [b]))
+}
+
+function Reply({ text }) {
+  return blocks(text).map((b, i) => {
+    if (b.type === 'p') return <p key={i}>{b.items[0]}</p>
+    const List = b.type
+    return (
+      <List key={i}>
+        {b.items.map((item, k) => (
+          <li key={k}>{item}</li>
+        ))}
+      </List>
+    )
+  })
 }
 
 export default function HelpPage({ carePlan }) {
@@ -105,19 +138,10 @@ function Chat({ carePlan }) {
 
       <ol className="chat-log" ref={logRef} aria-live="polite" aria-label={t('chat.log')}>
         {shown.map((m, i) => {
-          const items = m.role === 'assistant' ? bullets(m.content) : null
           return (
             <li key={i} className={`bubble bubble-${m.role}`}>
               <span className="bubble-who">{m.role === 'user' ? t('chat.you') : t('chat.helper')}</span>
-              {items ? (
-                <ul>
-                  {items.map((item, k) => (
-                    <li key={k}>{item}</li>
-                  ))}
-                </ul>
-              ) : (
-                <p>{m.content}</p>
-              )}
+              {m.role === 'assistant' ? <Reply text={m.content} /> : <p>{m.content}</p>}
             </li>
           )
         })}

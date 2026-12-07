@@ -367,7 +367,7 @@ export default {
 
   'chat.title': 'Ask the SimplyMed helper',
   'chat.welcome':
-    '- Hi! I can help you use SimplyMed.\n- I can also explain words in your care plan.\n- I cannot give medical advice. For that, ask your pharmacist or doctor.',
+    'Hi! I can help you use SimplyMed. I can also explain words in your care plan. I cannot give medical advice. For that, ask your pharmacist or doctor.',
   'chat.noticeStrong': 'This is not medical advice.',
   'chat.notice':
     'The helper explains how SimplyMed works and what words mean. For questions about your health or medicines, ask your pharmacist or doctor. In an emergency, call 911.',

@@ -332,7 +332,7 @@ export default {
   'help.stuckRest': 'o magtanong sa helper sa itaas.',
 
   'chat.title': 'Magtanong sa SimplyMed helper',
-  'chat.welcome': '- Kumusta! Matutulungan kitang gamitin ang SimplyMed.\n- Kaya ko ring ipaliwanag ang mga salita sa iyong care plan.\n- Hindi ako makapagbibigay ng payong medikal. Para doon, tanungin ang iyong parmasyutiko o doktor.',
+  'chat.welcome': 'Kumusta! Matutulungan kitang gamitin ang SimplyMed. Kaya ko ring ipaliwanag ang mga salita sa iyong care plan. Hindi ako makapagbibigay ng payong medikal. Para doon, tanungin ang iyong parmasyutiko o doktor.',
   'chat.noticeStrong': 'Hindi ito payong medikal.',
   'chat.notice': 'Ipinapaliwanag ng helper kung paano gumagana ang SimplyMed at ang ibig sabihin ng mga salita. Para sa tanong tungkol sa iyong kalusugan o gamot, tanungin ang iyong parmasyutiko o doktor. Kung emergency, tumawag sa 911.',
   'chat.log': 'Usapan',

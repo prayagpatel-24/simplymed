@@ -25,6 +25,10 @@
   folded away. The Send button stays green and says "Pick a rating first" until a
   rating is chosen. What gets saved is unchanged.
 - The "Ask the SimplyMed helper" chat is now at the top of the Help page.
+- The Help page helper knows the current layout of every page, answers in short plain
+  sentences, gives numbered steps for how-to questions, and uses lists only when needed.
+  It now runs on a smaller, cheaper model (`GROQ_CHAT_MODEL`, default `openai/gpt-oss-20b`);
+  care plans keep the larger model.
 - Long page titles (like "Configurações" at the largest text size) wrap on phones
   instead of pushing the page sideways.
 

@@ -332,7 +332,7 @@ export default {
   'help.stuckRest': 'hoặc hỏi trợ lý ở phía trên.',
 
   'chat.title': 'Hỏi trợ lý SimplyMed',
-  'chat.welcome': '- Xin chào! Tôi có thể giúp bạn dùng SimplyMed.\n- Tôi cũng có thể giải thích các từ trong kế hoạch chăm sóc của bạn.\n- Tôi không thể đưa ra lời khuyên y tế. Hãy hỏi dược sĩ hoặc bác sĩ của bạn.',
+  'chat.welcome': 'Xin chào! Tôi có thể giúp bạn dùng SimplyMed. Tôi cũng có thể giải thích các từ trong kế hoạch chăm sóc của bạn. Tôi không thể đưa ra lời khuyên y tế. Hãy hỏi dược sĩ hoặc bác sĩ của bạn.',
   'chat.noticeStrong': 'Đây không phải lời khuyên y tế.',
   'chat.notice': 'Trợ lý giải thích cách dùng SimplyMed và nghĩa của các từ. Với câu hỏi về sức khỏe hoặc thuốc, hãy hỏi dược sĩ hoặc bác sĩ. Khi khẩn cấp, hãy gọi 911.',
   'chat.log': 'Cuộc trò chuyện',

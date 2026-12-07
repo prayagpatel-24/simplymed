@@ -332,7 +332,7 @@ export default {
   'help.stuckRest': 'ou pergunte ao assistente acima.',
 
   'chat.title': 'Pergunte ao assistente do SimplyMed',
-  'chat.welcome': '- Olá! Posso ajudar você a usar o SimplyMed.\n- Também posso explicar palavras do seu plano de cuidados.\n- Não posso dar conselhos médicos. Para isso, pergunte ao seu farmacêutico ou médico.',
+  'chat.welcome': 'Olá! Posso ajudar você a usar o SimplyMed. Também posso explicar palavras do seu plano de cuidados. Não posso dar conselhos médicos. Para isso, pergunte ao seu farmacêutico ou médico.',
   'chat.noticeStrong': 'Isto não é um conselho médico.',
   'chat.notice': 'O assistente explica como o SimplyMed funciona e o que as palavras querem dizer. Para perguntas sobre sua saúde ou seus remédios, pergunte ao seu farmacêutico ou médico. Em uma emergência, ligue para 911.',
   'chat.log': 'Conversa',

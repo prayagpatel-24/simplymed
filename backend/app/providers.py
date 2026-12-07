@@ -76,9 +76,11 @@ class GroqProvider(BaseProvider):
     name = "groq"
     URL = "https://api.groq.com/openai/v1/chat/completions"
 
-    def __init__(self, api_key: str, model: str):
+    def __init__(self, api_key: str, model: str, reasoning_effort: str | None = None):
         self.api_key = api_key
         self.model = model
+        # gpt-oss models think before answering. "low" is quicker and uses fewer tokens.
+        self.reasoning_effort = reasoning_effort if model.startswith("openai/gpt-oss") else None
 
     async def complete_json(self, system: str, user: str) -> str:
         body = {
@@ -98,6 +100,8 @@ class GroqProvider(BaseProvider):
             "temperature": 0.2,
             "messages": [{"role": "system", "content": system}, *messages],
         }
+        if self.reasoning_effort:
+            body["reasoning_effort"] = self.reasoning_effort
         return await self._chat(body)
 
     async def _chat(self, body: dict) -> str:
@@ -120,9 +124,9 @@ class MockProvider(BaseProvider):
 
     async def complete_text(self, system: str, messages: list[dict]) -> str:
         return (
-            "- Demo mode: no AI is connected, so I can't answer questions yet.\n"
-            "- Look through the How to... sections on this page.\n"
-            "- For questions about your medicines, ask your pharmacist or doctor."
+            "Demo mode: no AI is connected, so I can't answer questions yet. "
+            'The "How to..." guides on this page can help. '
+            "For questions about your medicines, ask your pharmacist or doctor."
         )
 
 
@@ -157,7 +161,8 @@ def _raise_for_status(r: httpx.Response, label: str) -> None:
     raise ProviderError(f"The AI service returned an error ({r.status_code}). Please try again.")
 
 
-def get_provider() -> BaseProvider:
+def get_provider(task: str = "plan") -> BaseProvider:
+    """task: "plan" for care plans, "chat" for the Help page helper (a smaller model on Groq)."""
     if config.AI_PROVIDER == "gemini":
         if not config.ALLOW_FREE_GEMINI:
             log.error("AI_PROVIDER=gemini is blocked. Gemini's free tier may keep what is sent, so it is "
@@ -171,5 +176,7 @@ def get_provider() -> BaseProvider:
         if not config.GROQ_API_KEY:
             log.error("GROQ_API_KEY is not set (backend/.env or the hosting environment settings).")
             raise ProviderError("SimplyMed is not set up correctly. Please try again later.")
+        if task == "chat":
+            return GroqProvider(config.GROQ_API_KEY, config.GROQ_CHAT_MODEL, reasoning_effort="low")
         return GroqProvider(config.GROQ_API_KEY, config.GROQ_MODEL)
     return MockProvider()

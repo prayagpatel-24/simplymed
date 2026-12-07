@@ -107,7 +107,7 @@ async def simplify_endpoint(req: SimplifyRequest, request: Request):
 async def chat_endpoint(req: ChatRequest, request: Request):
     _check_rate_limit(request)
     try:
-        provider = get_provider()
+        provider = get_provider("chat")
     except ProviderError as e:
         raise HTTPException(503, str(e))
     try:
