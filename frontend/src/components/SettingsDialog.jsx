@@ -3,7 +3,6 @@ import Icon from './Icon.jsx'
 import TextSizeControl from './TextSizeControl.jsx'
 import { LanguageSelect, useI18n } from '../i18n/index.jsx'
 import { useCareStore } from '../store.jsx'
-import { href } from '../useRoute.js'
 
 // Settings open in a pop-up over the page you are on, with the page blurred behind it.
 // A native <dialog> keeps keyboard focus inside it, closes with Esc, and gives focus
@@ -45,7 +44,7 @@ export default function SettingsDialog({ open, onClose, textScale, onTextScaleCh
 }
 
 function SettingsSections({ textScale, onTextScaleChange }) {
-  const { t } = useI18n()
+  const { t, language } = useI18n()
   const { signedIn, medicines, events, clearAll } = useCareStore()
   const [cleared, setCleared] = useState(false)
 
@@ -55,42 +54,33 @@ function SettingsSections({ textScale, onTextScaleChange }) {
     setCleared(true)
   }
 
+  // Three short rows. The text size buttons show their own size, and the page changes
+  // right away, so no extra explanation is needed.
   return (
     <>
-      <section className="modal-section" aria-labelledby="h-display">
-        <h3 id="h-display">{t('settings.reading')}</h3>
+      <section className="setting-row">
         <TextSizeControl value={textScale} onChange={onTextScaleChange} />
+      </section>
+
+      <section className="setting-row">
+        <LanguageSelect
+          id="default-language"
+          label={t('lang.label')}
+          hint={language !== 'en' ? t('lang.testNote') : undefined}
+        />
+      </section>
+
+      <section className="setting-row" aria-labelledby="h-data">
+        <p id="h-data" className="field-label">
+          {t('settings.data')}
+        </p>
         <p className="hint">
-          {t('settings.textHint')} {signedIn ? t('settings.savedAccount') : t('settings.savedDevice')}
+          {t('settings.counts', { meds: medicines.length, events: events.length })}
+          {!signedIn && ` ${t('status.guest')}`}
         </p>
-        <p className="sample-text" aria-hidden="true">
-          {t('settings.example')}
-        </p>
-      </section>
-
-      <section className="modal-section" aria-labelledby="h-defaults">
-        <h3 id="h-defaults">{t('lang.label')}</h3>
-        <div className="field-row wide">
-          <LanguageSelect id="default-language" label={t('settings.languageLabel')} />
-        </div>
-        <p className="hint">{t('settings.languageHint')}</p>
-        <p className="hint">{t('lang.testNote')}</p>
-      </section>
-
-      <section className="modal-section" aria-labelledby="h-data">
-        <h3 id="h-data">{t('settings.data')}</h3>
-        {signedIn ? (
-          <p>{t('settings.dataAccount')}</p>
-        ) : (
-          <p>
-            {t('settings.dataGuest')} <a href={href('/account')}>{t('settings.signInLink')}</a>{' '}
-            {t('settings.dataGuestRest')}
-          </p>
-        )}
-        <p>{t('settings.counts', { meds: medicines.length, events: events.length })}</p>
         <button
           type="button"
-          className="btn btn-danger"
+          className="btn btn-danger btn-small"
           onClick={handleClear}
           disabled={medicines.length === 0 && events.length === 0}
         >

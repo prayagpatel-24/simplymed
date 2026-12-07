@@ -9,8 +9,11 @@
 - Medicines on the care plan sit in a grid; emergency signs stay red and first.
 - Arabic layout fixes: sidebar background and no sideways scrolling.
 - Account is a circle at the bottom of the side menu; admins open Admin tools from it.
-- Settings is a small button beside the account circle and opens in a pop-up over the
-  page, with the page blurred behind it. Old `#/settings` links open the pop-up.
+- Settings is a small button beside the account circle and opens in a short pop-up over
+  the page (text size, language, saved information), with the page blurred behind it.
+  Old `#/settings` links open the pop-up.
+- The account circle and Settings are always on screen: on phones they sit beside the
+  logo, and on short laptop screens only the list of pages scrolls.
 - Long page titles (like "Configurações" at the largest text size) wrap on phones
   instead of pushing the page sideways.
 

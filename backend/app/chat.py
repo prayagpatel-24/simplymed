@@ -14,7 +14,7 @@ MAX_MESSAGES = 12
 MAX_PLAN_CHARS = 8000
 
 APP_GUIDE = """SimplyMed pages:
-- The side menu lists Simplify, My Medicines, Calendar, Help and Feedback. At the bottom of the side menu are the language menu, a "Settings" button and the account circle ("Sign in", or "Account" when signed in).
+- The side menu lists Simplify, My Medicines, Calendar, Help and Feedback. At the bottom of the side menu are the language menu, the account circle ("Sign in", or "Account" when signed in) and a small "Settings" button beside it. On phones, the account circle and "Settings" are at the top, beside the logo.
 - Simplify: paste instructions (leaving out names, birth dates and ID numbers is best; SimplyMed also removes the ones it finds), optionally enter an age, tick the box that says SimplyMed is not medical advice, press "Make it simpler". The result is "My Care Plan": urgent warnings first, then the big picture, medicines, what to do, appointments, a checklist, reminders and questions to ask. "Show the original words" shows the exact original text.
 - Saving: on the care plan, check the suggested reminder times, then press "Save to My Medicines and Calendar".
 - My Medicines: a table of saved medicines. Edit, Remove, Show original words, or "Add a medicine by hand".

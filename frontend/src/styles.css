@@ -50,7 +50,8 @@
   --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --text-scale: 1;
-  --sidebar: 15.5rem;
+  /* Wider with bigger text, so the account button and Settings still fit side by side. */
+  --sidebar: calc(18rem + (var(--text-scale, 1) - 1) * 5rem);
 
   color-scheme: light;
 }
@@ -175,11 +176,19 @@ a {
   top: 0;
   align-self: start;
   height: 100vh;
-  overflow-y: auto;
+  overflow-y: auto; /* Only if the window is very short. */
   padding: 1.1rem 0.9rem 1rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+
+/* The tab list takes the free space and scrolls by itself if it must, so the language
+   menu, the account button and Settings are always on screen. */
+.sidebar-nav {
+  flex: 1 1 auto;
+  min-height: 7rem;
+  overflow-y: auto;
 }
 
 .brand {
@@ -264,25 +273,27 @@ a {
 
 /* ---------- Bottom of the sidebar: Settings and the account circle ---------- */
 
-/* One row: the account circle (takes the space) and a small Settings button. */
+/* One row: the account button (only as wide as its circle and label) and a small Settings
+   button beside it. If space is tight, the account label is cut off with "..." instead of
+   pushing Settings onto another line. */
 .sidebar-bottom {
   display: flex;
-  flex-wrap: wrap; /* With long words or big text, Settings moves under the account circle. */
   align-items: center;
+  justify-content: space-between;
   gap: 0.4rem;
   padding-top: 0.9rem;
   border-top: 1px solid var(--hairline);
 }
 
 .account-link {
-  flex: 1 1 7.5rem;
+  flex: 0 1 auto;
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  min-height: 3rem;
-  padding: 0.35rem 0.45rem;
-  border-radius: var(--radius-sm);
+  gap: 0.5rem;
+  min-height: 2.45rem; /* 44px: still easy to tap */
+  padding: 0.1rem 0.7rem 0.1rem 0.1rem;
+  border-radius: 999px;
   color: var(--ink);
   font-weight: 400;
   text-decoration: none;
@@ -295,11 +306,10 @@ a {
 
 .account-link[aria-current='page'] {
   background: var(--tab-bg);
-  box-shadow: inset 3px 0 0 var(--tab-accent);
 }
 
-[dir='rtl'] .account-link[aria-current='page'] {
-  box-shadow: inset -3px 0 0 var(--tab-accent);
+[dir='rtl'] .account-link {
+  padding: 0.1rem 0.1rem 0.1rem 0.7rem;
 }
 
 .avatar {
@@ -330,9 +340,13 @@ a {
 
 .account-label {
   font-weight: 700;
+  line-height: 1.2;
+  /* A long label ("Iniciar sesión") wraps onto a second line instead of being cut off. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .account-detail {
@@ -1552,13 +1566,6 @@ fieldset {
   color: var(--white);
 }
 
-.sample-text {
-  background: var(--cream);
-  border-radius: var(--radius-sm);
-  padding: 0.7rem 1rem;
-  font-size: 1.1em;
-  margin: 0;
-}
 
 /* ---------- Admin ---------- */
 
@@ -1646,9 +1653,7 @@ fieldset {
 
 /* ---------- Language menu, "ready" message, email, reminder times ---------- */
 
-/* Pushes the language menu, Settings and the account circle to the bottom of the sidebar. */
 .sidebar-language {
-  margin-top: auto;
   padding: 0 0.5rem;
 }
 
@@ -1799,25 +1804,51 @@ fieldset {
   .sidebar {
     position: static;
     height: auto;
+    overflow: visible;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
     background: var(--white);
     border-bottom: 1px solid var(--hairline);
   }
 
   .brand-logo {
-    width: 7rem;
+    width: 5.5rem;
+  }
+
+  .brand {
+    padding: 0;
+  }
+
+  /* Account and Settings sit in the top row beside the logo, so nobody has to scroll to
+     find them. If they don't fit, they get a row of their own, still above the tabs. */
+  .sidebar-bottom {
+    order: 1;
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-inline-start: auto;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .sidebar-nav {
+    order: 2;
+    flex: 1 1 100%;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .sidebar-language {
+    order: 3;
+    flex: 1 1 100%;
+    padding: 0;
   }
 
   .tabs {
     grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
   }
 
-  .sidebar-language {
-    margin-top: 0;
-  }
-
-  .sidebar-bottom {
-    max-width: 28rem;
-  }
 }
 
 /* Media queries measure em from the browser default (16px), not the 18px page size. */
@@ -2032,20 +2063,30 @@ html:has(.modal[open]) {
   margin-inline-start: auto;
 }
 
-.modal-section {
-  padding: 1.25rem 0;
+.setting-row {
+  padding: 1.1rem 0;
 }
 
-.modal-section + .modal-section {
+.setting-row + .setting-row {
   border-top: 1px solid var(--hairline);
 }
 
-.modal-section:last-child {
+.setting-row:last-child {
   padding-bottom: 0;
 }
 
-.modal-section h3 {
-  font-size: 1.25em;
+.setting-row .text-size-buttons {
+  margin-bottom: 0;
+}
+
+.setting-row .hint {
+  margin: 0 0 0.6rem;
+}
+
+.setting-row .language-select select {
+  width: auto;
+  max-width: 100%;
+  min-width: 14rem;
 }
 
 /* Phones: less padding, and room for long titles like "Configurações". */

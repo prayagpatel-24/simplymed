@@ -257,17 +257,7 @@ export default {
 
   // Settings
   'settings.reading': 'Reading',
-  'settings.textHint': 'The words get bigger on every page.',
-  'settings.savedAccount': 'Your choice is saved to your account.',
-  'settings.savedDevice': 'Your choice is remembered on this device.',
-  'settings.example': 'Example: Take 1 tablet 2 times a day with food.',
-  'settings.languageLabel': 'Language for the app and my care plans',
-  'settings.languageHint': 'The app changes right away. New care plans are written in this language.',
   'settings.data': 'My saved information',
-  'settings.dataAccount': 'Your medicines and calendar are saved to your account, so they are here every time you sign in. The full instructions you paste are not saved, and the AI does not keep anything.',
-  'settings.dataGuest': 'You are not signed in, so your medicines and calendar are kept only until you close this tab.',
-  'settings.signInLink': 'Sign in or create an account',
-  'settings.dataGuestRest': 'to keep them.',
   'settings.counts': 'Right now you have {meds} saved medicines and {events} calendar events.',
   'settings.delete': 'Delete my medicines and calendar',
   'settings.deleteConfirm': 'Delete all medicines and calendar events you saved? This cannot be undone.',

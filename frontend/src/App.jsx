@@ -136,7 +136,7 @@ function Shell() {
               <img className="brand-logo" src="/logo.png" alt="SimplyMed" onError={() => setLogoFailed(true)} />
             )}
           </a>
-          <nav aria-label={t('nav.main')}>
+          <nav className="sidebar-nav" aria-label={t('nav.main')}>
             <ul className="tabs">
               {ROUTES.filter((r) => !r.hidden && !r.bottom).map((r) => (
                 <li key={r.path}>
@@ -157,7 +157,7 @@ function Shell() {
           <div className="sidebar-language">
             <LanguageSelect id="sidebar-language" />
           </div>
-          {/* Settings and the account circle sit at the bottom, apart from the everyday pages. */}
+          {/* The account button and Settings: at the bottom on wide screens, beside the logo on phones. */}
           <div className="sidebar-bottom">
             <a className="account-link tint-sage" href={href('/account')} aria-current={route === '/account' ? 'page' : undefined}>
               <span className="avatar" aria-hidden="true">
