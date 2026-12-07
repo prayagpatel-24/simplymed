@@ -16,6 +16,7 @@ export default {
   'status.guest': 'Hindi naka-sign in. Itatago ang listahan mo hanggang isara mo ang tab na ito.',
   'imported': 'Inilipat namin sa account mo ang {n} bagay na na-save mo bago mag-sign in.',
   'ok': 'Sige',
+  'close': 'Isara',
   'lang.label': 'Wika',
   'lang.testNote': 'Ang mga wikang hindi Ingles ay test version. Laging ikumpara sa orihinal mong tagubilin.',
 

@@ -16,6 +16,7 @@ export default {
   'status.guest': 'Você não entrou. Sua lista fica guardada até você fechar esta aba.',
   'imported': 'Passamos para sua conta {n} itens que você salvou antes de entrar.',
   'ok': 'OK',
+  'close': 'Fechar',
   'lang.label': 'Idioma',
   'lang.testNote': 'Idiomas além do inglês são versões de teste. Sempre compare com suas instruções originais.',
 

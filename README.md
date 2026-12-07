@@ -63,7 +63,7 @@ safety check cannot verify them.
 - **Help**: step-by-step guides, fixes for common errors, and the **SimplyMed helper** chatbot
   (explains the app and words in your care plan; never gives medical advice).
 - **Feedback**: ease-of-use rating, "did it make sense?", comments. Saved to Supabase.
-- **Settings** (button at the bottom of the side menu): text size (enlarges the words, not the layout), language, delete saved data.
+- **Settings** (button at the bottom of the side menu; opens in a pop-up over the page): text size (enlarges the words, not the layout), language, delete saved data.
 - **Account** (the circle at the bottom of the side menu): sign up (ages 13 and up), sign in, reset password, delete your account, or
   continue without an account.
 - **Privacy** and **Terms** (linked from the footer): what is sent where, and the rules of use.

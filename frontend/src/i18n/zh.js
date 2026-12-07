@@ -16,6 +16,7 @@ export default {
   'status.guest': '未登录。您的清单会保留到您关闭此标签页为止。',
   'imported': '我们已把您登录前保存的 {n} 项内容移到您的账户中。',
   'ok': '知道了',
+  'close': '关闭',
   'lang.label': '语言',
   'lang.testNote': '英语以外的语言是测试版本。请始终和您的原始说明对照。',
 

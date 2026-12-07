@@ -16,6 +16,7 @@ export default {
   'status.guest': 'Non connecté. Votre liste est gardée jusqu’à la fermeture de cet onglet.',
   'imported': 'Nous avons placé dans votre compte {n} éléments enregistrés avant votre connexion.',
   'ok': 'D’accord',
+  'close': 'Fermer',
   'lang.label': 'Langue',
   'lang.testNote': 'Les langues autres que l’anglais sont des versions d’essai. Comparez toujours avec vos instructions d’origine.',
 

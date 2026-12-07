@@ -18,6 +18,7 @@ export default {
   'status.guest': 'Not signed in. Your list is kept until you close this tab.',
   'imported': 'We moved {n} things you saved before signing in into your account.',
   'ok': 'OK',
+  'close': 'Close',
   'footer.title': 'SimplyMed rewrites medical instructions so they are easier to read.',
   'footer.body':
     'It is not medical advice and does not replace your doctor, nurse, or pharmacist. Always follow the original instructions from your care team. In an emergency, call 911.',

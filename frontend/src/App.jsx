@@ -5,7 +5,7 @@ import MedicinesPage from './components/MedicinesPage.jsx'
 import CalendarPage from './components/CalendarPage.jsx'
 import HelpPage from './components/HelpPage.jsx'
 import FeedbackPage from './components/FeedbackPage.jsx'
-import SettingsPage from './components/SettingsPage.jsx'
+import SettingsDialog from './components/SettingsDialog.jsx'
 import AccountPage from './components/AccountPage.jsx'
 import AdminPage from './components/AdminPage.jsx'
 import { PrivacyPage, TermsPage } from './components/PolicyPages.jsx'
@@ -39,6 +39,15 @@ function Shell() {
   const [rewrite, setRewrite] = useState(null) // { language, error? } while a plan is rewritten in a new language
   const [logoFailed, setLogoFailed] = useState(false)
   const [textScale, setTextScale] = usePersistentState('simplymed-text-scale', 1)
+  const [settingsOpen, setSettingsOpen] = useState(false)
+
+  // Settings is a pop-up, not a page. An old #/settings link opens it over the home page.
+  useEffect(() => {
+    if (route === '/settings') {
+      setSettingsOpen(true)
+      window.location.replace(href('/'))
+    }
+  }, [route])
 
   // A signed-in person's text size follows them to any device.
   useEffect(() => {
@@ -159,15 +168,17 @@ function Shell() {
                 {user && <span className="account-detail account-email">{user.email}</span>}
               </span>
             </a>
-            {/* A small button beside the account circle, not a full tab. */}
-            <a
+            {/* A small button beside the account circle. It opens Settings in a pop-up. */}
+            <button
+              type="button"
               className="settings-link tint-rose"
-              href={href('/settings')}
-              aria-current={route === '/settings' ? 'page' : undefined}
+              aria-haspopup="dialog"
+              aria-expanded={settingsOpen}
+              onClick={() => setSettingsOpen(true)}
             >
-              <Icon name="settings" size={17} />
+              <Icon name="settings" size={15} />
               {t('nav./settings')}
-            </a>
+            </button>
           </div>
         </aside>
 
@@ -191,7 +202,6 @@ function Shell() {
             {route === '/calendar' && <CalendarPage />}
             {route === '/help' && <HelpPage carePlan={result?.plan ?? null} />}
             {route === '/feedback' && <FeedbackPage />}
-            {route === '/settings' && <SettingsPage textScale={textScale} onTextScaleChange={changeTextScale} />}
             {route === '/account' && <AccountPage />}
             {route === '/admin' && <AdminPage />}
             {route === '/privacy' && <PrivacyPage />}
@@ -247,6 +257,13 @@ function Shell() {
           </footer>
         </div>
       </div>
+
+      <SettingsDialog
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        textScale={textScale}
+        onTextScaleChange={changeTextScale}
+      />
     </>
   )
 }

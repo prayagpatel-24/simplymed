@@ -267,6 +267,7 @@ a {
 /* One row: the account circle (takes the space) and a small Settings button. */
 .sidebar-bottom {
   display: flex;
+  flex-wrap: wrap; /* With long words or big text, Settings moves under the account circle. */
   align-items: center;
   gap: 0.4rem;
   padding-top: 0.9rem;
@@ -274,13 +275,13 @@ a {
 }
 
 .account-link {
-  flex: 1 1 auto;
+  flex: 1 1 7.5rem;
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  min-height: 3.25rem;
-  padding: 0.45rem 0.6rem;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.35rem 0.45rem;
   border-radius: var(--radius-sm);
   color: var(--ink);
   font-weight: 400;
@@ -304,8 +305,8 @@ a {
 .avatar {
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
   flex-shrink: 0;
   border-radius: 999px;
   background: var(--sage);
@@ -329,6 +330,9 @@ a {
 
 .account-label {
   font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .account-detail {
@@ -346,15 +350,18 @@ a {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  min-height: 2.5rem;
-  padding: 0.25rem 0.65rem;
+  gap: 0.25rem;
+  min-height: 2.45rem; /* 44px: still easy to tap */
+  padding: 0.15rem 0.5rem;
   border: 1px solid var(--hairline);
   border-radius: 999px;
+  background: var(--white);
   color: var(--ink);
-  font-size: 0.8em;
+  font-family: inherit;
+  font-size: 0.72em;
   font-weight: 700;
   text-decoration: none;
+  cursor: pointer;
   transition: background 0.15s ease;
 }
 
@@ -366,7 +373,7 @@ a {
   background: var(--cream);
 }
 
-.settings-link[aria-current='page'] {
+.settings-link[aria-expanded='true'] {
   background: var(--tab-bg);
   border-color: var(--tab-accent);
 }
@@ -437,10 +444,19 @@ a {
   display: flex;
   align-items: center;
   gap: 1.1rem;
+  min-width: 0;
 }
 
+.page-header-title > div {
+  min-width: 0;
+}
+
+/* A long one-word title (like "Configurações" at the biggest text size) wraps instead of
+   pushing the page sideways on a phone. */
 .page-header h1 {
   margin: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .page-icon {
@@ -1933,6 +1949,123 @@ fieldset {
     background: var(--mint);
     border-radius: 999px;
     padding: 0 0.4rem;
+  }
+}
+
+/* ---------- Settings pop-up: a box over the page, with the page blurred behind it ---------- */
+
+.modal {
+  width: min(40rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0; /* So a click on the dialog itself can only be the backdrop. */
+  border: none;
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(31, 42, 36, 0.28);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.modal::backdrop {
+  background: rgba(31, 42, 36, 0.3);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.modal[open] {
+  animation: modal-in 0.2s ease-out;
+}
+
+.modal[open]::backdrop {
+  animation: backdrop-in 0.2s ease-out;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.98);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The page behind does not scroll while the pop-up is open. */
+html:has(.modal[open]) {
+  overflow: hidden;
+}
+
+.modal-inner {
+  padding: 0 1.75rem 1.5rem;
+}
+
+.modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap; /* A long title keeps whole words: the Close button moves to its own line. */
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin: 0 -1.75rem;
+  padding: 1.25rem 1.75rem 1rem;
+  background: var(--white);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.modal-header h2 {
+  flex: 1 1 auto;
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.8em;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.modal-close {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+
+.modal-section {
+  padding: 1.25rem 0;
+}
+
+.modal-section + .modal-section {
+  border-top: 1px solid var(--hairline);
+}
+
+.modal-section:last-child {
+  padding-bottom: 0;
+}
+
+.modal-section h3 {
+  font-size: 1.25em;
+}
+
+/* Phones: less padding, and room for long titles like "Configurações". */
+@media (max-width: 40rem) {
+  .modal-inner {
+    padding: 0 1.1rem 1.25rem;
+  }
+
+  .modal-header {
+    margin: 0 -1.1rem;
+    padding: 1rem 1.1rem 0.85rem;
+  }
+
+  /* Room for long titles like "Configurações" next to the Close button. */
+  .modal-header .page-icon {
+    display: none;
+  }
+
+  .modal-header h2 {
+    font-size: 1.45em;
   }
 }
 

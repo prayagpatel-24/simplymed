@@ -16,6 +16,7 @@ export default {
   'status.guest': 'Chưa đăng nhập. Danh sách của bạn được giữ đến khi bạn đóng thẻ này.',
   'imported': 'Chúng tôi đã chuyển {n} mục bạn lưu trước khi đăng nhập vào tài khoản của bạn.',
   'ok': 'Đồng ý',
+  'close': 'Đóng',
   'lang.label': 'Ngôn ngữ',
   'lang.testNote': 'Các ngôn ngữ khác tiếng Anh là bản thử nghiệm. Luôn so sánh với hướng dẫn gốc của bạn.',
 

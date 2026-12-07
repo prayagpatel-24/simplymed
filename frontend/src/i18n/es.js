@@ -16,6 +16,7 @@ export default {
   'status.guest': 'No ha iniciado sesión. Su lista se guarda hasta que cierre esta pestaña.',
   'imported': 'Pasamos a su cuenta {n} cosas que guardó antes de iniciar sesión.',
   'ok': 'Entendido',
+  'close': 'Cerrar',
   'lang.label': 'Idioma',
   'lang.testNote': 'Los idiomas que no son inglés son versiones de prueba. Compare siempre con sus instrucciones originales.',
 

@@ -16,6 +16,7 @@ export default {
   'status.guest': 'Ou pa konekte. Lis ou a ap rete jiskaske ou fèmen onglè sa a.',
   'imported': 'Nou mete nan kont ou {n} bagay ou te sove anvan ou konekte.',
   'ok': 'Dakò',
+  'close': 'Fèmen',
   'lang.label': 'Lang',
   'lang.testNote': 'Lang ki pa angle yo se vèsyon tès. Toujou konpare ak enstriksyon orijinal ou yo.',
 
